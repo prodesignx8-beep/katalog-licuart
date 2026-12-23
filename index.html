@@ -644,37 +644,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     paperfoxpng: { key: "paperfoxpng", name: "PaperFoxPNG", emailSubject: "PaperFoxPNG You made a sale on Etsy" }
   };
 
-  // Sample products shown cleanly when no live Google Sheet URL is connected yet
-  const SAMPLE_PRODUCTS = [
-    {
-      rowIndex: 2,
-      title: "Wedding Invitation Floral Bundle",
-      imageUrl: "",
-      productUrl: "https://www.etsy.com/listing/licuart-floral-bundle",
-      description: "Paket template undangan digital elegan siap edit di Canva lengkap dengan panduan warna."
-    },
-    {
-      rowIndex: 3,
-      title: "Minimalist Planner 2027 PDF",
-      imageUrl: "",
-      productUrl: "https://www.etsy.com/listing/licuart-planner-2027",
-      description: "Kalender dan perencana harian interaktif dengan hyperlink bulanan untuk GoodNotes & Notability."
-    },
-    {
-      rowIndex: 4,
-      title: "Aesthetic Clipart Watercolor Set",
-      imageUrl: "",
-      productUrl: "https://www.etsy.com/listing/licuart-clipart-set",
-      description: "Koleksi 45 ilustrasi PNG transparan resolusi tinggi 300 DPI untuk kebutuhan cetak dan digital."
-    }
-  ];
-
   // ==============================================================
   // STATE APLIKASI
   // ==============================================================
   let currentStore = "licuart";
   let currentMode = "home"; // home | produk | edit
-  let products = [...SAMPLE_PRODUCTS];
+  let products = [];
   let sheetTitle = "";
   let resolvedTabName = "";
   let fetchError = null;
@@ -815,7 +790,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const targetTab = (sheetConfig.tabs[currentStore] || STORES[currentStore].name).trim();
     fetchError = null;
     if (!parsedUrl) {
-      products = [...SAMPLE_PRODUCTS];
+      products = [];
       sheetTitle = "";
       resolvedTabName = targetTab;
       updateHeroSummary();
@@ -843,10 +818,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   function updateHeroSummary() {
     document.getElementById("heroCountValue").textContent = String(products.length);
     const hasSheet = Boolean(parseGoogleSheetUrl(sheetConfig.sheetUrl));
-    document.getElementById("heroStatusBadge").textContent = hasSheet ? "Live Sheet" : "Mode Demo";
+    document.getElementById("heroStatusBadge").textContent = hasSheet ? "Live Sheet" : "Belum Terhubung";
     document.getElementById("heroSubtitle").textContent = hasSheet
       ? (sheetTitle || "Google Sheet") + " · Tab " + (resolvedTabName || sheetConfig.tabs[currentStore])
-      : "Tampilan katalog " + STORES[currentStore].name + " · Tekan tombol untuk animasi lentur";
+      : "Hubungkan Google Sheet untuk memuat produk " + STORES[currentStore].name;
   }
 
   // ==============================================================
@@ -891,14 +866,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       .replace(/'/g, "&#39;");
   }
 
+  function normalizeImageUrl(rawUrl) {
+    let url = String(rawUrl || "").trim();
+    if (!url) return "";
+    const formulaMatch = url.match(/^=IMAGE\(\s*["']([^"']+)["']/i);
+    if (formulaMatch && formulaMatch[1]) url = formulaMatch[1].trim();
+    const driveFileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+    if (driveFileMatch && driveFileMatch[1]) {
+      return "https://lh3.googleusercontent.com/d/" + driveFileMatch[1];
+    }
+    const driveIdMatch = url.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?[^#]*\bid=([a-zA-Z0-9_-]+)/i);
+    if (driveIdMatch && driveIdMatch[1]) {
+      return "https://lh3.googleusercontent.com/d/" + driveIdMatch[1];
+    }
+    return url;
+  }
+
   function renderProductCardHtml(item, realIndex) {
     const isEven = realIndex % 2 === 0;
     const gradientClass = isEven
       ? "from-light-secondary to-azure-deep"
       : "from-azure-deep to-indigo-soft";
+    const imgSrc = normalizeImageUrl(item.imageUrl);
+    const thumbHtml = imgSrc
+      ? `<button type="button" onclick="openProductModalByIndex(${realIndex})" aria-label="Lihat foto ${escapeHtml(item.title)}" class="squishy-btn w-12 h-12 rounded-md overflow-hidden bg-light-surface-container-lowest/25 shrink-0 flex items-center justify-center border border-light-surface-container-lowest/35">
+           <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.title || "Produk")}" referrerpolicy="no-referrer" onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover" />
+           <span class="hidden material-symbols-outlined text-title-lg text-light-on-primary" aria-hidden="true">image</span>
+         </button>`
+      : `<button type="button" onclick="openProductModalByIndex(${realIndex})" aria-label="Lihat detail ${escapeHtml(item.title)}" class="squishy-btn w-12 h-12 rounded-md bg-light-surface-container-lowest/25 text-light-on-primary flex items-center justify-center shrink-0 border border-light-surface-container-lowest/35">
+           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">image</span>
+         </button>`;
     return `
       <article class="squishy-card rounded-lg p-3.5 bg-gradient-to-r ${gradientClass} text-light-on-primary glossy-cushion flex flex-col gap-2">
-        <div class="flex items-start justify-between gap-2.5">
+        <div class="flex items-center justify-between gap-2.5">
+          ${thumbHtml}
           <div class="min-w-0 flex-1">
             <h3 class="font-headline text-title-md text-light-on-primary truncate" data-design-text-token="title-md">${escapeHtml(item.title || "Tanpa Judul")}</h3>
             <p class="font-body text-body-sm text-light-on-primary ${currentMode === 'home' ? 'line-clamp-1' : 'line-clamp-2'} mt-0.5" data-design-text-token="body-sm">${escapeHtml(item.description || "Tidak ada deskripsi.")}</p>
@@ -982,11 +983,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       : indexed;
 
     if (filtered.length === 0) {
-      container.innerHTML = `
-        <div class="bg-light-surface-container-lowest/85 rounded-lg p-4 text-center frosted-glass">
-          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Produk "${escapeHtml(query)}" tidak ditemukan.</p>
-        </div>
-      `;
+      container.innerHTML = query
+        ? `<div class="bg-light-surface-container-lowest/85 rounded-lg p-4 text-center frosted-glass">
+             <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Produk "${escapeHtml(query)}" tidak ditemukan.</p>
+           </div>`
+        : `<div class="rounded-lg p-4 bg-gradient-to-r from-light-secondary to-azure-deep text-light-on-primary glossy-cushion flex items-center justify-between gap-3">
+             <div class="min-w-0">
+               <h3 class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">Belum Ada Produk</h3>
+               <p class="font-body text-body-sm text-light-on-primary mt-0.5" data-design-text-token="body-sm">Hubungkan Google Sheet untuk menampilkan katalog.</p>
+             </div>
+             <button type="button" onclick="openSheetConfigModal()" class="squishy-btn h-9 px-3.5 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-sm inline-flex items-center gap-1.5 glossy-pill shrink-0">
+               <span class="material-symbols-outlined text-title-md" aria-hidden="true">table_chart</span>
+               <span data-design-text-token="label-sm">Hubungkan</span>
+             </button>
+           </div>`;
       return;
     }
 
@@ -1117,6 +1127,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     currentModalProduct = item;
     document.getElementById("modalTitle").textContent = item.title || "Produk";
     document.getElementById("modalLink").textContent = item.productUrl || "https://canva.com";
+    const modalImg = document.getElementById("modalImage");
+    const modalFallback = document.getElementById("modalImageFallback");
+    const imgSrc = normalizeImageUrl(item.imageUrl);
+    if (imgSrc) {
+      modalImg.classList.remove("hidden");
+      modalFallback.classList.add("hidden");
+      modalFallback.classList.remove("flex");
+      modalImg.onerror = function () {
+        modalImg.classList.add("hidden");
+        modalFallback.classList.remove("hidden");
+        modalFallback.classList.add("flex");
+      };
+      modalImg.src = imgSrc;
+    } else {
+      modalImg.removeAttribute("src");
+      modalImg.classList.add("hidden");
+      modalFallback.classList.remove("hidden");
+      modalFallback.classList.add("flex");
+    }
     const qrEl = document.getElementById("modalQrCode");
     qrEl.innerHTML = "";
     if (typeof QRCode !== "undefined") {
