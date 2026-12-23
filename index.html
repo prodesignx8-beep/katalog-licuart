@@ -1,65 +1,182 @@
-<!doctype html>
-<html lang="id" class="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
-  <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#0A0B0E" />
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
   <title>LICUART Product</title>
-  <meta name="description" content="Katalog produk digital tampilan HP untuk LICUART, RIFATH, dan MINTVITE terhubung langsung dengan 1 tautan Google Sheet (3 sheet)." />
-  <meta property="og:title" content="LICUART Product" />
-  <meta property="og:description" content="Katalog produk digital tampilan HP untuk LICUART, RIFATH, dan MINTVITE terhubung langsung dengan 1 tautan Google Sheet (3 sheet)." />
-  <meta property="og:type" content="website" />
-
-  <!-- Fonts: Plus Jakarta Sans + JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          },
-        },
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'aqua-bright': '#22D3EE',
+        'sky-glow': '#38BDF8',
+        'azure-deep': '#2563EB',
+        'indigo-soft': '#5B5FEF',
+        'light-primary': '#0035B9',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#254EDB',
+        'light-on-primary-container': '#CED4FF',
+        'light-secondary': '#00677D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#50D9FE',
+        'light-on-secondary-container': '#005C70',
+        'light-tertiary': '#2A2AC2',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#4548D9',
+        'light-on-tertiary-container': '#D3D3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FBF8FF',
+        'light-surface-dim': '#DAD9E5',
+        'light-surface-bright': '#FBF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EEEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#444655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2F3039',
+        'light-inverse-on-surface': '#F0EFFC',
+        'light-inverse-primary': '#B8C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B8C4FF',
+        'dark-on-primary': '#002486',
+        'dark-primary-container': '#254EDB',
+        'dark-on-primary-container': '#CED4FF',
+        'dark-secondary': '#4CD6FB',
+        'dark-on-secondary': '#003642',
+        'dark-secondary-container': '#00B2D6',
+        'dark-on-secondary-container': '#003F4E',
+        'dark-tertiary': '#C0C1FF',
+        'dark-on-tertiary': '#0E00AA',
+        'dark-tertiary-container': '#4548D9',
+        'dark-on-tertiary-container': '#D3D3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F28',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#444655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#444655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2F3039',
+        'dark-inverse-primary': '#274FDC',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
       },
-    };
-  </script>
-
-  <!-- Icons & Export Libraries CDN -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Rubik"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'squish-press': '120ms',
+        'squish-rebound': '420ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'squish-press': '0ms',
+        'squish-rebound': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'squish-press': 'cubic-bezier(0.2, 0.8, 0.4, 1)',
+        'squish-rebound': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
-  <!-- Firebase Auth Compat CDN (aktif otomatis saat dibuka online untuk akses Sheet privat & Edit langsung) -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-
   <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
     html, body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #0A0B0E;
-      color: #F4F4F5;
-      letter-spacing: 0.005em;
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
     }
-    .font-mono-num {
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-variant-numeric: tabular-nums;
-    }
-    .pb-safe {
-      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
-    }
-    .pt-safe {
-      padding-top: env(safe-area-inset-top);
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .pb-safe { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+    .pt-safe { padding-top: env(safe-area-inset-top); }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
     .line-clamp-3 {
       display: -webkit-box;
@@ -67,60 +184,69 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .line-clamp-2 {
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+
+    /* Glossy Cushion Surface Highlights */
+    .glossy-cushion {
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+        inset 0 -2px 6px rgba(0, 53, 185, 0.14),
+        0 14px 28px -8px rgba(37, 99, 235, 0.30);
     }
-    .line-clamp-1 {
-      display: -webkit-box;
-      -webkit-line-clamp: 1;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+    .glossy-pill {
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.60),
+        0 8px 18px -6px rgba(37, 99, 235, 0.24);
+    }
+    .frosted-glass {
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.85),
+        0 10px 24px -8px rgba(0, 53, 185, 0.12);
     }
 
-    /* Official Google Sign-In Material Button */
-    .gsi-material-button {
-      user-select: none;
-      -webkit-user-select: none;
-      background-color: #ffffff;
-      border: 1px solid #dadce0;
-      border-radius: 12px;
-      color: #1f1f1f;
-      cursor: pointer;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      height: 44px;
-      padding: 0 16px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      transition: background-color 160ms ease, transform 120ms ease;
-      white-space: nowrap;
+    /* Lentur & Empuk (Squishy & Bouncy) Animations */
+    .squishy-btn,
+    .squishy-card {
+      transform-origin: center center;
+      transition:
+        transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 260ms ease-out,
+        opacity 180ms ease;
+      will-change: transform;
     }
-    .gsi-material-button:hover:not(:disabled) {
-      background-color: #f8fafc;
+    .squishy-btn:hover,
+    .squishy-card:hover {
+      transform: translateY(-2px) scale(1.02);
     }
-    .gsi-material-button:active:not(:disabled) {
-      transform: scale(0.985);
+    .squishy-btn:active,
+    .squishy-card:active {
+      transform: scale(0.92, 0.86);
+      box-shadow:
+        inset 0 2px 4px rgba(0, 53, 185, 0.18),
+        0 4px 10px -4px rgba(37, 99, 235, 0.22);
+      transition:
+        transform 100ms cubic-bezier(0.2, 0.8, 0.4, 1),
+        box-shadow 100ms ease-out;
     }
-    .gsi-material-button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
+    @keyframes jellyBounce {
+      0% { transform: scale(0.92, 0.86); }
+      38% { transform: scale(1.05, 0.96); }
+      68% { transform: scale(0.98, 1.02); }
+      86% { transform: scale(1.01, 0.99); }
+      100% { transform: scale(1, 1); }
+    }
+    .is-bouncing {
+      animation: jellyBounce 480ms cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     /* Toast */
     #toast {
       position: fixed;
-      bottom: 78px;
+      bottom: 88px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       opacity: 0;
       pointer-events: none;
-      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
+      transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 200ms ease;
       z-index: 90;
     }
     #toast.show {
@@ -136,112 +262,82 @@
     }
   </style>
 </head>
-<body class="min-h-screen bg-[#0A0B0E] text-zinc-100 pb-24">
+<body class="min-h-[884px] bg-gradient-to-b from-light-surface via-sky-glow to-azure-deep text-light-on-background font-body pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
 
   <!-- ========================================== -->
   <!-- LAYAR KUNCI PRIVAT (PIN LOCK SCREEN)       -->
   <!-- ========================================== -->
-  <div id="authModal" class="fixed inset-0 z-[100] bg-[#0A0B0E] flex flex-col justify-center items-center px-5 py-8 overflow-y-auto">
-    <div class="w-full max-w-[340px] bg-[#13151B] border border-white/[0.08] rounded-3xl p-6 shadow-2xl">
-      <div class="flex flex-col items-center text-center mb-6">
-        <div class="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400 mb-4">
-          <i class="fas fa-user-shield text-2xl"></i>
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-gradient-to-b from-light-surface via-sky-glow to-azure-deep flex-col justify-center items-center px-gutter-lg py-gutter-xl overflow-y-auto">
+    <div class="w-full max-w-sm bg-light-surface-container-lowest/90 backdrop-blur-md rounded-xl p-gutter-lg frosted-glass">
+      <div class="flex flex-col items-center text-center mb-gutter-lg">
+        <div class="w-14 h-14 rounded-lg bg-gradient-to-br from-sky-glow to-aqua-bright text-light-on-background flex items-center justify-center mb-gutter-md glossy-pill">
+          <span class="material-symbols-outlined text-headline-lg-mobile" aria-hidden="true">shield_lock</span>
         </div>
-        <h2 class="text-lg font-bold text-white tracking-tight">Akses Privat</h2>
-        <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
-          Masukkan PIN keamanan untuk membuka katalog produk toko Anda.
+        <h2 class="font-headline text-headline-lg-mobile text-light-primary" data-design-text-token="headline-lg-mobile">Akses Privat</h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant mt-1" data-design-text-token="body-sm">
+          Masukkan PIN keamanan untuk membuka katalog toko Anda.
         </p>
       </div>
-
-      <form onsubmit="verifyPin(event)" class="space-y-4">
-        <div class="space-y-2">
-          <div id="pinDots" class="flex items-center justify-center gap-3 py-3 bg-[#0A0B0E] rounded-2xl border border-white/[0.08]">
-            <span class="w-3.5 h-3.5 rounded-full bg-zinc-800 border border-zinc-700 transition-all"></span>
-            <span class="w-3.5 h-3.5 rounded-full bg-zinc-800 border border-zinc-700 transition-all"></span>
-            <span class="w-3.5 h-3.5 rounded-full bg-zinc-800 border border-zinc-700 transition-all"></span>
-            <span class="w-3.5 h-3.5 rounded-full bg-zinc-800 border border-zinc-700 transition-all"></span>
+      <form onsubmit="verifyPin(event)" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <div id="pinDots" class="flex items-center justify-center gap-gutter-md py-3 bg-light-surface-container-low rounded-md">
+            <span class="w-3.5 h-3.5 rounded-full bg-light-outline-variant transition-transform duration-squish-rebound"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-light-outline-variant transition-transform duration-squish-rebound"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-light-outline-variant transition-transform duration-squish-rebound"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-light-outline-variant transition-transform duration-squish-rebound"></span>
           </div>
-          <input
-            type="password"
-            id="pinInput"
-            inputmode="numeric"
-            oninput="syncPinInput(this.value)"
-            placeholder="Ketik PIN atau gunakan tombol angka"
-            aria-label="Masukkan PIN keamanan"
-            class="w-full bg-[#0A0B0E] text-center text-sm font-mono-num tracking-[0.3em] text-zinc-200 placeholder:tracking-normal placeholder:font-sans placeholder:text-zinc-500 py-2.5 px-3 rounded-xl border border-white/[0.08] focus:outline-none focus:border-amber-500/70"
-          />
+          <input type="password" id="pinInput" inputmode="numeric" oninput="syncPinInput(this.value)" placeholder="Ketik PIN (3131)" aria-label="Masukkan PIN keamanan" class="w-full bg-light-surface-container-low text-center font-body text-body-md tabular-nums text-light-on-surface py-2.5 px-3 rounded-md border border-light-outline-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
         </div>
-
-        <p id="pinError" role="alert" class="text-xs text-red-400 text-center font-medium hidden">
+        <p id="pinError" role="alert" class="font-body text-body-sm text-light-error text-center hidden" data-design-text-token="body-sm">
           PIN yang Anda masukkan salah. Silakan coba lagi.
         </p>
-
-        <!-- Keypad Angka Ramah Jempol -->
-        <div class="grid grid-cols-3 gap-2.5 pt-1">
-          <button type="button" onclick="pressPinDigit('1')" class="h-12 rounded-2xl bg-[#1B1E27] hover:bg-[#232734] active:scale-95 border border-white/[0.06] text-white font-mono-num text-lg font-semibold">1</button>
-          <button type="button" onclick="pressPinDigit('2')" class="h-12 rounded-2xl bg-[#1B1E27] hover:bg-[#232734] active:scale-95 border border-white/[0.06] text-white font-mono-num text-lg font-semibold">2</button>
-          <button type="button" onclick="pressPinDigit('3')" class="h-12 rounded-2xl bg-[#1B1E27] hover:bg-[#232734] active:scale-95 border border-white/[0.06] text-white font-mono-num text-lg font-semibold">3</button>
-          <button type="button" onclick="pressPinDigit('4')" class="h-12 rounded-2xl bg-[#1B1E27] hover:bg-[#232734] active:scale-95 border border-white/[0.06] text-white font-mono-num text-lg font-semibold">4</button>
-          <button type="button" onclick="pressPinDigit('5')" class="h-12 rounded-2xl bg-[#1B1E27] hover:bg-[#232734] active:scale-95 border border-white/[0.06] text-white font-mono-num text-lg font-semibold">5</button>
-          <button type="button" onclick="pressPinDigit('6')" class="h-12 rounded-2xl bg-[#1B1E27] hover:bg-[#232734] active:scale-95 border border-white/[0.06] text-white font-mono-num text-lg font-semibold">6</button>
-          <button type="button" onclick="pressPinDigit('7')" class="h-12 rounded-2xl bg-[#1B1E27] hover:bg-[#232734] active:scale-95 border border-white/[0.06] text-white font-mono-num text-lg font-semibold">7</button>
-          <button type="button" onclick="pressPinDigit('8')" class="h-12 rounded-2xl bg-[#1B1E27] hover:bg-[#232734] active:scale-95 border border-white/[0.06] text-white font-mono-num text-lg font-semibold">8</button>
-          <button type="button" onclick="pressPinDigit('9')" class="h-12 rounded-2xl bg-[#1B1E27] hover:bg-[#232734] active:scale-95 border border-white/[0.06] text-white font-mono-num text-lg font-semibold">9</button>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" onclick="pressPinDigit(&#39;1&#39;)" class="squishy-btn h-12 rounded-md bg-light-surface-container-lowest text-light-primary font-headline text-title-lg tabular-nums glossy-pill">1</button>
+          <button type="button" onclick="pressPinDigit(&#39;2&#39;)" class="squishy-btn h-12 rounded-md bg-light-surface-container-lowest text-light-primary font-headline text-title-lg tabular-nums glossy-pill">2</button>
+          <button type="button" onclick="pressPinDigit(&#39;3&#39;)" class="squishy-btn h-12 rounded-md bg-light-surface-container-lowest text-light-primary font-headline text-title-lg tabular-nums glossy-pill">3</button>
+          <button type="button" onclick="pressPinDigit(&#39;4&#39;)" class="squishy-btn h-12 rounded-md bg-light-surface-container-lowest text-light-primary font-headline text-title-lg tabular-nums glossy-pill">4</button>
+          <button type="button" onclick="pressPinDigit(&#39;5&#39;)" class="squishy-btn h-12 rounded-md bg-light-surface-container-lowest text-light-primary font-headline text-title-lg tabular-nums glossy-pill">5</button>
+          <button type="button" onclick="pressPinDigit(&#39;6&#39;)" class="squishy-btn h-12 rounded-md bg-light-surface-container-lowest text-light-primary font-headline text-title-lg tabular-nums glossy-pill">6</button>
+          <button type="button" onclick="pressPinDigit(&#39;7&#39;)" class="squishy-btn h-12 rounded-md bg-light-surface-container-lowest text-light-primary font-headline text-title-lg tabular-nums glossy-pill">7</button>
+          <button type="button" onclick="pressPinDigit(&#39;8&#39;)" class="squishy-btn h-12 rounded-md bg-light-surface-container-lowest text-light-primary font-headline text-title-lg tabular-nums glossy-pill">8</button>
+          <button type="button" onclick="pressPinDigit(&#39;9&#39;)" class="squishy-btn h-12 rounded-md bg-light-surface-container-lowest text-light-primary font-headline text-title-lg tabular-nums glossy-pill">9</button>
           <div></div>
-          <button type="button" onclick="pressPinDigit('0')" class="h-12 rounded-2xl bg-[#1B1E27] hover:bg-[#232734] active:scale-95 border border-white/[0.06] text-white font-mono-num text-lg font-semibold">0</button>
-          <button type="button" onclick="deletePinDigit()" aria-label="Hapus angka" class="h-12 rounded-2xl bg-[#1B1E27] hover:bg-[#232734] active:scale-95 border border-white/[0.06] text-zinc-300 flex items-center justify-center">
-            <i class="fas fa-delete-left text-base"></i>
+          <button type="button" onclick="pressPinDigit(&#39;0&#39;)" class="squishy-btn h-12 rounded-md bg-light-surface-container-lowest text-light-primary font-headline text-title-lg tabular-nums glossy-pill">0</button>
+          <button type="button" onclick="deletePinDigit()" aria-label="Hapus angka" class="squishy-btn h-12 rounded-md bg-light-surface-container-low text-light-on-surface-variant flex items-center justify-center glossy-pill">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">backspace</span>
           </button>
         </div>
-
-        <button type="submit" class="w-full h-12 rounded-2xl bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-zinc-950 font-bold text-sm flex items-center justify-center gap-2 transition-all">
-          <i class="fas fa-unlock-alt text-sm"></i>
-          <span>Buka Aplikasi</span>
+        <button type="submit" class="squishy-btn w-full h-12 rounded-full bg-gradient-to-r from-light-primary to-indigo-soft text-light-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-sm glossy-pill">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock_open</span>
+          <span data-design-text-token="label-lg">Buka Aplikasi</span>
         </button>
       </form>
     </div>
   </div>
 
   <!-- ========================================== -->
-  <!-- TOP APP BAR (56px Sticky)                  -->
+  <!-- TOP APP BAR                                -->
   <!-- ========================================== -->
-  <header class="sticky top-0 z-40 h-14 bg-[#0A0B0E]/92 backdrop-blur-md border-b border-white/[0.08] pt-safe">
-    <div class="h-full max-w-lg lg:max-w-5xl mx-auto px-4 lg:px-6 flex items-center justify-between gap-3">
-      <h1 id="appTitle" class="text-base font-extrabold tracking-tight text-white whitespace-nowrap shrink-0">
-        LICUART <span id="appTitleAccent" class="font-semibold text-amber-400">PRODUCT</span>
-      </h1>
-
-      <div class="flex items-center gap-1.5 shrink-0">
-        <select
-          id="storeSelector"
-          aria-label="Pilih toko"
-          onchange="changeStore(this.value)"
-          class="h-10 bg-[#13151B] text-white text-xs font-bold px-2.5 rounded-xl border border-white/[0.1] focus:outline-none focus:border-zinc-500"
-        >
+  <header class="sticky top-0 z-40 bg-light-surface-container-lowest/75 backdrop-blur-md border-b border-light-surface-container-lowest/60 pt-safe">
+    <div class="max-w-lg lg:max-w-5xl mx-auto px-5 h-12 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">auto_awesome</span>
+        <h1 id="appTitle" class="font-headline text-title-md text-light-primary truncate" data-design-text-token="title-md">
+          LICUART
+        </h1>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <select id="storeSelector" aria-label="Pilih toko" onchange="changeStore(this.value)" class="squishy-btn h-9 bg-light-surface-container-lowest/90 text-light-primary font-label text-label-sm px-3 rounded-full border border-light-outline-variant/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary glossy-pill">
           <option value="licuart">LICUART</option>
           <option value="rifath">RIFATH</option>
           <option value="mintvite">MINTVITE</option>
+          <option value="paperfoxpng">PaperFoxPNG</option>
         </select>
-
-        <button
-          id="btnHeaderSheet"
-          type="button"
-          onclick="openSheetConfigModal()"
-          title="Atur Tautan Google Sheet (1 Sheet · 3 Toko)"
-          aria-label="Atur Tautan Google Sheet"
-          class="w-10 h-10 rounded-xl bg-[#13151B] border border-white/[0.1] text-zinc-400 hover:text-white flex items-center justify-center transition-colors"
-        >
-          <i class="fas fa-table text-sm"></i>
+        <button id="btnHeaderSheet" type="button" onclick="openSheetConfigModal()" title="Atur Tautan Google Sheet" aria-label="Atur Tautan Google Sheet" class="squishy-btn w-9 h-9 rounded-full bg-light-surface-container-lowest/90 text-light-primary flex items-center justify-center glossy-pill">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">table_chart</span>
         </button>
-
-        <button
-          type="button"
-          onclick="lockApp()"
-          title="Kunci Aplikasi"
-          aria-label="Kunci Aplikasi"
-          class="w-10 h-10 rounded-xl bg-[#13151B] border border-white/[0.1] text-zinc-400 hover:text-red-400 hover:border-red-500/30 flex items-center justify-center transition-colors"
-        >
-          <i class="fas fa-lock text-sm"></i>
+        <button type="button" onclick="lockApp()" title="Kunci Aplikasi" aria-label="Kunci Aplikasi" class="squishy-btn w-9 h-9 rounded-full bg-light-surface-container-lowest/90 text-light-primary flex items-center justify-center glossy-pill">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
         </button>
       </div>
     </div>
@@ -250,160 +346,130 @@
   <!-- ========================================== -->
   <!-- MAIN CONTENT AREA                          -->
   <!-- ========================================== -->
-  <main class="max-w-lg lg:max-w-5xl mx-auto px-4 lg:px-6 pt-4">
+  <main class="max-w-lg lg:max-w-5xl mx-auto px-5 pt-2.5 flex flex-col gap-2.5">
+
+    <!-- Hero Summary Strip (Compact 9:16 top metric + progress bar) -->
+    <section aria-label="Ringkasan Toko" class="bg-light-surface-container-lowest/75 backdrop-blur-md rounded-lg px-4 py-3 frosted-glass flex flex-col gap-1.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-baseline gap-2">
+          <span id="heroCountValue" class="font-display text-headline-lg-mobile text-light-primary tabular-nums" data-design-text-token="headline-lg-mobile">3</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Produk Aktif</span>
+        </div>
+        <span id="heroStatusBadge" class="px-2.5 py-0.5 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-sm glossy-pill" data-design-text-token="label-sm">
+          Siap Kirim
+        </span>
+      </div>
+      <p id="heroSubtitle" class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">
+        Terhubung 1 Google Sheet · 4 Tab Toko
+      </p>
+      <div class="w-full h-1.5 rounded-full bg-light-surface-container-high overflow-hidden">
+        <div class="w-2/3 h-full rounded-full bg-gradient-to-r from-sky-glow to-light-primary"></div>
+      </div>
+    </section>
 
     <!-- Search & Refresh Bar -->
-    <div id="searchBarRow" class="flex items-center gap-2 mb-4">
+    <div id="searchBarRow" class="flex items-center gap-2">
       <div class="relative flex-1">
-        <i class="fas fa-search text-xs text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-        <input
-          type="text"
-          id="searchInput"
-          oninput="handleSearch()"
-          placeholder="Cari nama atau kode produk LICUART..."
-          class="w-full h-11 bg-[#13151B] text-white text-sm pl-10 pr-9 rounded-2xl border border-white/[0.08] focus:outline-none focus:border-zinc-500 placeholder:text-zinc-500"
-        />
-        <button
-          id="clearSearchBtn"
-          type="button"
-          onclick="clearSearch()"
-          aria-label="Hapus pencarian"
-          class="hidden w-8 h-8 rounded-full text-zinc-400 hover:text-white flex items-center justify-center absolute right-1.5 top-1/2 -translate-y-1/2"
-        >
-          <i class="fas fa-times text-xs"></i>
+        <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+        <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Cari nama atau kode produk LICUART..." class="w-full h-10 bg-light-surface-container-lowest/90 text-light-on-surface font-body text-body-sm pl-9 pr-9 rounded-full border border-light-surface-container-lowest focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary placeholder:text-light-on-surface-variant glossy-pill">
+        <button id="clearSearchBtn" type="button" onclick="clearSearch()" aria-label="Hapus pencarian" class="hidden squishy-btn w-8 h-8 rounded-full text-light-on-surface-variant hover:text-light-primary flex items-center justify-center absolute right-1 top-1/2 -translate-y-1/2">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
         </button>
       </div>
-
-      <button
-        id="refreshBtn"
-        type="button"
-        onclick="forceRefresh()"
-        title="Muat Ulang Data Google Sheet"
-        aria-label="Muat Ulang Data Google Sheet"
-        class="w-11 h-11 rounded-2xl bg-[#13151B] hover:bg-[#1B1E27] border border-white/[0.08] text-zinc-300 hover:text-white flex items-center justify-center shrink-0 transition-colors"
-      >
-        <i id="refreshIcon" class="fas fa-sync-alt text-sm"></i>
-      </button>
-    </div>
-
-    <!-- Metadata Strip -->
-    <div id="metaStrip" class="hidden flex items-center justify-between gap-2 px-1 mb-4 text-xs text-zinc-400">
-      <div class="flex items-center gap-1.5 min-w-0">
-        <span id="metaSheetTitle" class="truncate font-medium text-zinc-300">Google Sheet</span>
-        <span aria-hidden="true">·</span>
-        <span id="metaTabName" class="truncate">LICUART</span>
-        <span aria-hidden="true">·</span>
-        <span id="metaCount" class="font-mono-num shrink-0">0 item</span>
-      </div>
-      <button type="button" onclick="openSheetConfigModal()" class="text-zinc-400 hover:text-white inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap">
-        <i class="fas fa-sliders-h text-[11px]"></i>
-        <span>Tautan</span>
+      <button id="refreshBtn" type="button" onclick="forceRefresh()" title="Muat Ulang Data Google Sheet" aria-label="Muat Ulang Data Google Sheet" class="squishy-btn w-10 h-10 rounded-full bg-light-surface-container-lowest/90 text-light-primary flex items-center justify-center shrink-0 glossy-pill">
+        <span id="refreshIcon" class="material-symbols-outlined text-title-md" aria-hidden="true">sync</span>
       </button>
     </div>
 
     <!-- Layout Container -->
-    <div id="mainGrid" class="grid grid-cols-1 lg:grid-cols-[360px_1fr] gap-5 items-start">
+    <div id="mainGrid" class="grid grid-cols-1 lg:grid-cols-[360px_1fr] gap-2.5 items-start">
 
-      <!-- DINO JOYO WIDGET (Hanya di Tab Home) -->
-      <section id="dinoJoyoWidget" aria-label="Jadwal Dino Joyo" class="bg-[#13151B] border border-white/[0.08] rounded-3xl p-4">
-        <div class="grid grid-cols-3 gap-1 p-1 bg-[#0A0B0E] rounded-2xl border border-white/[0.06] mb-3.5">
-          <button id="btnTabToday" type="button" onclick="selectDinoTab('today')" class="min-h-[40px] rounded-xl text-xs font-semibold transition-colors whitespace-nowrap px-2 bg-[#222634] text-white">
-            Hari ini
-          </button>
-          <button id="btnTabTomorrow" type="button" onclick="selectDinoTab('tomorrow')" class="min-h-[40px] rounded-xl text-xs font-semibold transition-colors whitespace-nowrap px-2 text-zinc-400 hover:text-zinc-200">
-            Besok
-          </button>
-          <button id="btnTabCustom" type="button" onclick="openCalendarModal()" class="min-h-[40px] rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap px-2 text-zinc-400 hover:text-zinc-200">
-            <i class="far fa-calendar-alt text-xs"></i>
-            <span>Tanggal</span>
-          </button>
-        </div>
-
-        <div class="flex items-center justify-between px-1 mb-3">
-          <p class="text-xs font-medium text-zinc-400">Dino Joyo</p>
-          <p id="dinoDateLabel" class="text-xs font-semibold text-zinc-200 font-mono-num"></p>
-        </div>
-
-        <div class="divide-y divide-white/[0.06] bg-[#1B1E27]/65 rounded-2xl border border-white/[0.06]">
-          <div class="flex items-center gap-3.5 px-3.5 py-3">
-            <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-300 flex items-center justify-center shrink-0">
-              <i class="fas fa-compass text-base"></i>
-            </div>
-            <div class="min-w-0 flex-1">
-              <p class="text-[11px] font-medium text-zinc-400">Arah utama terbaik</p>
-              <p id="dinoArahValue" class="text-sm font-bold text-white truncate"></p>
+      <!-- GLOSSY CARD 1: DINO JOYO WIDGET (Compact Bright Cyan Glossy Card) -->
+      <section id="dinoJoyoWidget" aria-label="Jadwal Dino Joyo" class="rounded-lg p-3.5 bg-gradient-to-br from-sky-glow to-aqua-bright text-light-on-background glossy-cushion flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="material-symbols-outlined text-title-lg text-light-on-background shrink-0" aria-hidden="true">explore</span>
+            <div class="min-w-0">
+              <h2 class="font-headline text-title-md text-light-on-background leading-tight" data-design-text-token="title-md">Dino Joyo</h2>
+              <p id="dinoDateLabel" class="font-body text-body-sm text-light-on-background tabular-nums truncate" data-design-text-token="body-sm"></p>
             </div>
           </div>
+          <button id="btnToggleDinoDetails" type="button" onclick="toggleDinoDetails()" class="squishy-btn h-8 px-2.5 rounded-full bg-light-surface-container-lowest/85 text-light-primary font-label text-label-sm inline-flex items-center gap-1 glossy-pill shrink-0">
+            <span data-design-text-token="label-sm">Rincian</span>
+            <span id="dinoDetailsChevron" class="material-symbols-outlined text-title-md transition-transform duration-squish-rebound" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
 
-          <div class="flex items-center gap-3.5 px-3.5 py-3">
-            <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-300 flex items-center justify-center shrink-0">
-              <i class="fas fa-clock text-base"></i>
-            </div>
-            <div class="min-w-0 flex-1">
-              <p class="text-[11px] font-medium text-zinc-400">Jam Joyo</p>
-              <p id="dinoJamValue" class="text-sm font-bold text-white font-mono-num truncate"></p>
-            </div>
+        <!-- Squishy Tab Pills -->
+        <div class="grid grid-cols-3 gap-1 p-1 bg-light-surface-container-lowest/45 rounded-full">
+          <button id="btnTabToday" type="button" onclick="selectDinoTab(&#39;today&#39;)" class="squishy-btn h-8 rounded-full font-label text-label-sm px-2 bg-light-surface-container-lowest text-light-primary glossy-pill">
+            <span data-design-text-token="label-sm">Hari ini</span>
+          </button>
+          <button id="btnTabTomorrow" type="button" onclick="selectDinoTab(&#39;tomorrow&#39;)" class="squishy-btn h-8 rounded-full font-label text-label-sm px-2 text-light-on-background">
+            <span data-design-text-token="label-sm">Besok</span>
+          </button>
+          <button id="btnTabCustom" type="button" onclick="openCalendarModal()" class="squishy-btn h-8 rounded-full font-label text-label-sm px-2 text-light-on-background flex items-center justify-center gap-1">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-sm">Tanggal</span>
+          </button>
+        </div>
+
+        <!-- Arah & Jam Summary -->
+        <div class="grid grid-cols-2 gap-2">
+          <div class="bg-light-surface-container-lowest/65 rounded-md px-3 py-2 flex flex-col min-w-0">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Arah Terbaik</span>
+            <span id="dinoArahValue" class="font-headline text-title-md text-light-primary truncate" data-design-text-token="title-md"></span>
+          </div>
+          <div class="bg-light-surface-container-lowest/65 rounded-md px-3 py-2 flex flex-col min-w-0">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Jam Joyo</span>
+            <span id="dinoJamValue" class="font-headline text-title-md text-light-primary tabular-nums truncate" data-design-text-token="title-md"></span>
           </div>
         </div>
 
-        <button
-          id="btnToggleDinoDetails"
-          type="button"
-          onclick="toggleDinoDetails()"
-          class="w-full min-h-[44px] mt-2.5 px-3.5 rounded-2xl bg-[#1B1E27]/40 hover:bg-[#1B1E27] border border-white/[0.06] text-xs font-semibold text-zinc-300 flex items-center justify-between transition-colors"
-        >
-          <span>Rincian Selengkapnya</span>
-          <i id="dinoDetailsChevron" class="fas fa-chevron-down text-xs text-zinc-400 transition-transform duration-200"></i>
-        </button>
-
-        <div id="dinoDetailsContainer" class="hidden mt-3 pt-3 border-t border-white/[0.06] space-y-4">
+        <div id="dinoDetailsContainer" class="hidden pt-2 border-t border-light-surface-container-lowest/50 flex flex-col gap-2.5">
           <div>
-            <p class="text-[11px] font-semibold text-zinc-400 mb-2">Bobot Nilai Arah Angin</p>
-            <div id="dinoArahDetails" class="grid grid-cols-4 gap-2 text-center"></div>
+            <p class="font-label text-label-sm text-light-on-background mb-1" data-design-text-token="label-sm">Bobot Nilai Arah Angin</p>
+            <div id="dinoArahDetails" class="grid grid-cols-4 gap-1 text-center"></div>
           </div>
           <div>
-            <p class="text-[11px] font-semibold text-zinc-400 mb-2">Rincian Jadwal Jam &amp; Status</p>
-            <div id="dinoJamDetails" class="divide-y divide-white/[0.06] bg-[#0A0B0E] rounded-2xl border border-white/[0.06]"></div>
+            <p class="font-label text-label-sm text-light-on-background mb-1" data-design-text-token="label-sm">Rincian Jadwal Jam &amp; Status</p>
+            <div id="dinoJamDetails" class="divide-y divide-light-outline-variant/40 bg-light-surface-container-lowest/80 rounded-md overflow-hidden"></div>
           </div>
         </div>
       </section>
 
       <!-- RIGHT / DYNAMIC CONTENT PANEL -->
-      <div id="contentPanel" class="space-y-4 min-w-0">
-        <div id="loadingBox" class="hidden py-10 text-center">
-          <i class="fas fa-circle-notch fa-spin text-2xl text-zinc-400 mb-2"></i>
-          <p class="text-xs text-zinc-400">Memuat data dari Google Sheet...</p>
+      <div id="contentPanel" class="flex flex-col gap-2.5 min-w-0">
+        <div id="loadingBox" class="hidden py-8 text-center bg-light-surface-container-lowest/75 rounded-lg p-4">
+          <span class="material-symbols-outlined text-headline-lg-mobile text-light-primary animate-spin" aria-hidden="true">progress_activity</span>
+          <p class="font-body text-body-sm text-light-on-surface-variant mt-1.5" data-design-text-token="body-sm">Memuat data dari Google Sheet...</p>
         </div>
-
-        <div id="dynamicContent" class="space-y-3.5"></div>
+        <div id="dynamicContent" class="flex flex-col gap-2.5"></div>
       </div>
 
     </div>
   </main>
 
   <!-- ========================================== -->
-  <!-- BOTTOM NAVIGATION (60px Thumb Zone)        -->
+  <!-- FLOATING PILL BOTTOM NAVIGATION            -->
   <!-- ========================================== -->
-  <nav aria-label="Navigasi utama" class="fixed bottom-0 left-0 right-0 z-40 bg-[#0F1116]/95 backdrop-blur-md border-t border-white/[0.08] pb-safe">
-    <div class="max-w-lg mx-auto grid grid-cols-4 h-[60px]">
-      <button id="nav-home" type="button" onclick="switchMode('home')" class="flex flex-col items-center justify-center gap-1 text-amber-400 transition-colors">
-        <i class="fas fa-home text-lg"></i>
-        <span class="text-[10px] font-semibold whitespace-nowrap">Home</span>
+  <nav aria-label="Navigasi utama" class="fixed bottom-2.5 left-4 right-4 z-40 max-w-lg mx-auto bg-light-surface-container-lowest/85 backdrop-blur-md rounded-full p-1 frosted-glass">
+    <div class="grid grid-cols-4 gap-1">
+      <button id="nav-home" type="button" onclick="switchMode(&#39;home&#39;)" class="squishy-btn flex flex-col items-center justify-center py-1.5 rounded-full bg-light-primary text-light-on-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
       </button>
-
-      <button id="nav-produk" type="button" onclick="switchMode('produk')" class="flex flex-col items-center justify-center gap-1 text-zinc-500 hover:text-zinc-200 transition-colors">
-        <i class="fas fa-box text-lg"></i>
-        <span class="text-[10px] font-semibold whitespace-nowrap">Produk</span>
+      <button id="nav-produk" type="button" onclick="switchMode(&#39;produk&#39;)" class="squishy-btn flex flex-col items-center justify-center py-1.5 rounded-full text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Produk</span>
       </button>
-
-      <button id="nav-edit" type="button" onclick="switchMode('edit')" class="flex flex-col items-center justify-center gap-1 text-zinc-500 hover:text-zinc-200 transition-colors">
-        <i class="fas fa-edit text-lg"></i>
-        <span class="text-[10px] font-semibold whitespace-nowrap">Edit</span>
+      <button id="nav-edit" type="button" onclick="switchMode(&#39;edit&#39;)" class="squishy-btn flex flex-col items-center justify-center py-1.5 rounded-full text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_square</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Edit</span>
       </button>
-
-      <button type="button" onclick="openBlankGmail()" class="flex flex-col items-center justify-center gap-1 text-zinc-500 hover:text-zinc-200 transition-colors">
-        <i class="fas fa-envelope text-lg"></i>
-        <span class="text-[10px] font-semibold whitespace-nowrap">Gmail</span>
+      <button type="button" onclick="openBlankGmail()" class="squishy-btn flex flex-col items-center justify-center py-1.5 rounded-full text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Gmail</span>
       </button>
     </div>
   </nav>
@@ -411,41 +477,35 @@
   <!-- ========================================== -->
   <!-- MODAL KALENDER DINO JOYO                   -->
   <!-- ========================================== -->
-  <div id="calendarModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeCalendarModal()">
-    <div class="w-full sm:max-w-sm bg-[#13151B] border-t sm:border border-white/[0.1] rounded-t-3xl sm:rounded-3xl p-5 pb-safe shadow-2xl" onclick="event.stopPropagation()">
-      <div class="w-10 h-1 bg-zinc-700 rounded-full mx-auto mb-4 sm:hidden"></div>
-
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-base font-bold text-white">Pilih Tanggal</h3>
-        <button type="button" onclick="closeCalendarModal()" aria-label="Tutup kalender" class="w-10 h-10 rounded-full bg-[#1B1E27] text-zinc-400 hover:text-white flex items-center justify-center">
-          <i class="fas fa-times text-xs"></i>
+  <div id="calendarModal" class="fixed inset-0 z-50 hidden bg-light-scrim/50 backdrop-blur-sm items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeCalendarModal()">
+    <div class="w-full sm:max-w-sm bg-light-surface-container-lowest rounded-t-xl sm:rounded-xl p-gutter-lg pb-safe frosted-glass" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-gutter-md">
+        <h3 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">Pilih Tanggal</h3>
+        <button type="button" onclick="closeCalendarModal()" aria-label="Tutup kalender" class="squishy-btn w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
         </button>
       </div>
-
-      <div class="flex items-center justify-between bg-[#0A0B0E] px-2 py-1.5 rounded-2xl border border-white/[0.06] mb-4">
-        <button type="button" onclick="changeCalendarMonth(-1)" aria-label="Bulan sebelumnya" class="w-10 h-10 rounded-xl text-zinc-300 hover:bg-[#1B1E27] flex items-center justify-center">
-          <i class="fas fa-chevron-left text-xs"></i>
+      <div class="flex items-center justify-between bg-light-surface-container-low px-2 py-1.5 rounded-full mb-gutter-md">
+        <button type="button" onclick="changeCalendarMonth(-1)" aria-label="Bulan sebelumnya" class="squishy-btn w-10 h-10 rounded-full text-light-primary hover:bg-light-surface-container-lowest flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
         </button>
-        <span id="calendarMonthYear" class="text-sm font-bold text-white"></span>
-        <button type="button" onclick="changeCalendarMonth(1)" aria-label="Bulan berikutnya" class="w-10 h-10 rounded-xl text-zinc-300 hover:bg-[#1B1E27] flex items-center justify-center">
-          <i class="fas fa-chevron-right text-xs"></i>
+        <span id="calendarMonthYear" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md"></span>
+        <button type="button" onclick="changeCalendarMonth(1)" aria-label="Bulan berikutnya" class="squishy-btn w-10 h-10 rounded-full text-light-primary hover:bg-light-surface-container-lowest flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
         </button>
       </div>
-
-      <div class="grid grid-cols-7 gap-1 text-center mb-2 text-[11px] font-semibold text-zinc-500">
+      <div class="grid grid-cols-7 gap-1 text-center mb-2 font-label text-label-sm text-light-on-surface-variant">
         <div class="py-1">Min</div><div class="py-1">Sen</div><div class="py-1">Sel</div>
         <div class="py-1">Rab</div><div class="py-1">Kam</div><div class="py-1">Jum</div><div class="py-1">Sab</div>
       </div>
-
-      <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1 mb-5"></div>
-
-      <div class="flex items-center justify-between pt-3 border-t border-white/[0.06]">
-        <button type="button" onclick="selectTodayFromCalendar()" class="min-h-[40px] px-4 rounded-xl bg-[#1B1E27] hover:bg-[#242836] text-xs font-semibold text-zinc-200 whitespace-nowrap">
-          Kembali ke Hari Ini
+      <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1 mb-gutter-md"></div>
+      <div class="flex items-center justify-between pt-3 border-t border-light-outline-variant/40">
+        <button type="button" onclick="selectTodayFromCalendar()" class="squishy-btn min-h-[40px] px-4 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Hari Ini</span>
         </button>
-        <a href="https://calendar.google.com" target="_blank" rel="noopener noreferrer" class="min-h-[40px] px-3 rounded-xl text-xs font-medium text-indigo-300 hover:text-indigo-200 flex items-center gap-1.5 whitespace-nowrap">
-          <span>Google Calendar</span>
-          <i class="fas fa-external-link-alt text-[10px]"></i>
+        <a href="https://calendar.google.com" target="_blank" rel="noopener noreferrer" class="squishy-btn min-h-[40px] px-3 rounded-full text-light-primary font-label text-label-sm flex items-center gap-1">
+          <span data-design-text-token="label-sm">Google Calendar</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
         </a>
       </div>
     </div>
@@ -454,267 +514,177 @@
   <!-- ========================================== -->
   <!-- MODAL EXPORT KARTU QR (PNG & PDF)          -->
   <!-- ========================================== -->
-  <div id="productModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex-col justify-center items-center p-4 overflow-y-auto" onclick="closeProductModal()">
+  <div id="productModal" class="fixed inset-0 z-50 hidden bg-light-scrim/60 backdrop-blur-sm flex-col justify-center items-center p-4 overflow-y-auto" onclick="closeProductModal()">
     <div class="w-full max-w-[330px] flex flex-col relative my-auto" onclick="event.stopPropagation()">
-      <button type="button" onclick="closeProductModal()" aria-label="Tutup pratinjau kartu" class="absolute -top-3 -right-3 z-10 w-10 h-10 bg-zinc-900 text-zinc-300 hover:text-white rounded-full flex items-center justify-center border border-white/15 shadow-xl">
-        <i class="fas fa-times text-sm"></i>
+      <button type="button" onclick="closeProductModal()" aria-label="Tutup pratinjau kartu" class="squishy-btn absolute -top-3 -right-3 z-10 w-10 h-10 bg-light-surface-container-lowest text-light-primary rounded-full flex items-center justify-center shadow-lg">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
       </button>
-
-      <div id="captureArea" class="bg-white pt-4 pb-5 px-4 flex flex-col relative rounded-2xl border border-zinc-200 shadow-2xl">
-        <div id="modalTopLine" class="absolute top-0 left-0 right-0 h-3 bg-gradient-to-r from-amber-600 via-yellow-400 to-zinc-950 rounded-t-2xl"></div>
-
+      <div id="captureArea" class="bg-light-surface-container-lowest pt-4 pb-5 px-4 flex flex-col relative rounded-lg border border-light-outline-variant/40 shadow-2xl">
+        <div id="modalTopLine" class="absolute top-0 left-0 right-0 h-2.5 bg-gradient-to-r from-sky-glow via-aqua-bright to-light-primary rounded-t-lg"></div>
         <div class="flex justify-between items-center mt-1 mb-3">
-          <span id="watermarkStudio" class="text-[9px] font-extrabold text-amber-300 bg-gradient-to-r from-zinc-950 via-zinc-900 to-amber-950 px-2.5 py-0.5 rounded-full tracking-wider border border-amber-500/40">LICUART STUDIO</span>
-          <span id="modalIdBadge" class="hidden text-[10px] font-mono-num font-bold text-zinc-500"></span>
+          <span id="watermarkStudio" class="font-label text-label-sm text-light-on-primary bg-light-primary px-2.5 py-0.5 rounded-full" data-design-text-token="label-sm">LICUART STUDIO</span>
+          <span id="modalIdBadge" class="hidden font-label text-label-sm tabular-nums text-light-on-surface-variant"></span>
         </div>
-
-        <h2 id="modalTitle" class="text-[15px] leading-tight font-extrabold text-zinc-900 text-center uppercase tracking-wide break-words mb-3 px-1">Judul Produk</h2>
-
-        <div class="flex justify-center items-center mb-4 bg-zinc-50 rounded-2xl p-2 border border-zinc-100 min-h-[160px]">
-          <img id="modalImage" src="" alt="Product" referrerpolicy="no-referrer" class="w-full h-auto max-h-[250px] object-contain rounded-xl" />
-          <div id="modalImageFallback" class="hidden py-10 flex-col items-center text-zinc-400">
-            <i class="fas fa-image text-2xl mb-1.5 opacity-60"></i>
-            <span class="text-xs font-medium">Gambar tidak tersedia</span>
+        <h2 id="modalTitle" class="font-headline text-title-md text-light-on-surface text-center uppercase break-words mb-3 px-1" data-design-text-token="title-md">Judul Produk</h2>
+        <div class="flex justify-center items-center mb-4 bg-light-surface-container-low rounded-md p-2 min-h-[140px]">
+          <img id="modalImage" src alt="Product" referrerpolicy="no-referrer" class="w-full h-auto max-h-[220px] object-contain rounded-sm">
+          <div id="modalImageFallback" class="hidden py-10 flex-col items-center text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-display-lg-mobile opacity-60" aria-hidden="true">image</span>
+            <span class="font-body text-body-sm mt-1" data-design-text-token="body-sm">Pratinjau Produk</span>
           </div>
         </div>
-
-        <div class="border border-zinc-200 rounded-2xl p-3 bg-white flex items-center gap-3 mb-4">
-          <div class="w-[78px] h-[78px] shrink-0 bg-white p-1 flex items-center justify-center border border-zinc-100 rounded-lg">
+        <div class="border border-light-outline-variant/40 rounded-md p-3 bg-light-surface-container-lowest flex items-center gap-3 mb-4">
+          <div class="w-20 h-20 shrink-0 bg-light-surface-container-lowest p-1 flex items-center justify-center border border-light-outline-variant/30 rounded-sm">
             <div id="modalQrCode"></div>
           </div>
-
           <div class="flex-1 min-w-0 flex flex-col justify-between py-0.5">
-            <span class="text-[8px] font-extrabold text-zinc-400 tracking-widest uppercase leading-none">PRODUCT LINK</span>
-            <p id="modalLink" class="text-[9px] font-bold text-amber-700 break-all leading-snug my-1.5"></p>
-            <span class="text-[9px] text-zinc-400 italic leading-none">Scan QR code</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">PRODUCT LINK</span>
+            <p id="modalLink" class="font-body text-body-sm text-light-primary break-all my-1"></p>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Scan QR code</span>
           </div>
         </div>
-
-        <div class="pt-3 border-t border-dotted border-zinc-300 text-center">
-          <p id="watermarkFooter" class="text-[8px] font-bold text-zinc-400 tracking-[0.15em] uppercase">LICUART Premium Digital Assets</p>
+        <div class="pt-3 border-t border-dotted border-light-outline-variant text-center">
+          <p id="watermarkFooter" class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">LICUART Premium Digital Assets</p>
         </div>
       </div>
-
-      <div class="mt-3.5 grid grid-cols-2 gap-2.5">
-        <button id="downloadBtn" type="button" onclick="downloadProductCard(event, 'png')" class="h-12 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs flex items-center justify-center gap-1.5 transition-all whitespace-nowrap">
-          <i class="fas fa-image"></i>
-          <span>Download PNG</span>
+      <div class="mt-3.5 grid grid-cols-2 gap-gutter-sm">
+        <button id="downloadBtn" type="button" onclick="downloadProductCard(event, &#39;png&#39;)" class="squishy-btn h-12 rounded-full bg-gradient-to-r from-sky-glow to-aqua-bright text-light-on-background font-label text-label-lg flex items-center justify-center gap-1.5 glossy-pill">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">image</span>
+          <span data-design-text-token="label-lg">PNG</span>
         </button>
-        <button id="downloadPdfBtn" type="button" onclick="downloadProductCard(event, 'pdf')" class="h-12 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all whitespace-nowrap">
-          <i class="fas fa-file-pdf"></i>
-          <span>Download PDF</span>
+        <button id="downloadPdfBtn" type="button" onclick="downloadProductCard(event, &#39;pdf&#39;)" class="squishy-btn h-12 rounded-full bg-gradient-to-r from-azure-deep to-indigo-soft text-light-on-primary font-label text-label-lg flex items-center justify-center gap-1.5 glossy-pill">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
+          <span data-design-text-token="label-lg">PDF</span>
         </button>
       </div>
     </div>
   </div>
 
   <!-- ========================================== -->
-  <!-- MODAL PENGATURAN 1 GOOGLE SHEET · 3 TOKO   -->
+  <!-- MODAL PENGATURAN 1 GOOGLE SHEET · 4 TOKO   -->
   <!-- ========================================== -->
-  <div id="sheetConfigModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeSheetConfigModal()">
-    <div class="w-full sm:max-w-md bg-[#13151B] border-t sm:border border-white/[0.1] rounded-t-3xl sm:rounded-3xl p-5 pb-safe max-h-[92vh] overflow-y-auto shadow-2xl" onclick="event.stopPropagation()">
-      <div class="w-10 h-1 bg-zinc-700 rounded-full mx-auto mb-4 sm:hidden"></div>
-
-      <div class="flex items-center justify-between mb-4">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
-            <i class="fas fa-table text-base"></i>
+  <div id="sheetConfigModal" class="fixed inset-0 z-50 hidden bg-light-scrim/50 backdrop-blur-sm items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeSheetConfigModal()">
+    <div class="w-full sm:max-w-md bg-light-surface-container-lowest rounded-t-xl sm:rounded-xl p-gutter-lg pb-safe max-h-[813px] overflow-y-auto frosted-glass" onclick="event.stopPropagation()" data-stitch-vh="max-h-[813px]===max-h-[92vh]">
+      <div class="flex items-center justify-between mb-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-md bg-gradient-to-br from-sky-glow to-aqua-bright text-light-on-background flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">table_chart</span>
           </div>
           <div>
-            <h2 class="text-base font-bold text-white">1 Google Sheet · 3 Toko</h2>
-            <p class="text-xs text-zinc-400">Terhubung langsung di HTML lokal &amp; online</p>
+            <h2 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">1 Google Sheet · 4 Toko</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Terhubung langsung di HTML lokal &amp; online</p>
           </div>
         </div>
-        <button type="button" onclick="closeSheetConfigModal()" aria-label="Tutup pengaturan" class="w-10 h-10 rounded-full bg-[#1B1E27] text-zinc-400 hover:text-white flex items-center justify-center">
-          <i class="fas fa-times text-xs"></i>
+        <button type="button" onclick="closeSheetConfigModal()" aria-label="Tutup pengaturan" class="squishy-btn w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
         </button>
       </div>
-
-      <form onsubmit="saveSheetConfigForm(event)" class="space-y-4">
+      <form onsubmit="saveSheetConfigForm(event)" class="flex flex-col gap-gutter-md">
         <div>
-          <label for="cfgSheetUrl" class="block text-xs font-semibold text-zinc-300 mb-1.5">
+          <label for="cfgSheetUrl" class="block font-label text-label-sm text-light-on-surface mb-1.5" data-design-text-token="label-sm">
             Tautan Google Sheet Utama
           </label>
-          <input
-            id="cfgSheetUrl"
-            type="text"
-            oninput="previewSheetUrlInput()"
-            placeholder="https://docs.google.com/spreadsheets/d/..."
-            class="w-full min-h-[44px] bg-[#0A0B0E] text-white text-sm px-3.5 py-2.5 rounded-xl border border-white/[0.1] focus:outline-none focus:border-emerald-500 placeholder:text-zinc-600"
-          />
-          <p id="cfgUrlFeedback" class="mt-1.5 text-xs hidden"></p>
+          <input id="cfgSheetUrl" type="text" oninput="previewSheetUrlInput()" placeholder="https://docs.google.com/spreadsheets/d/..." class="w-full min-h-11 bg-light-surface-container-low text-light-on-surface font-body text-body-md px-3.5 py-2.5 rounded-md border border-light-outline-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+          <p id="cfgUrlFeedback" class="mt-1.5 font-body text-body-sm hidden"></p>
         </div>
-
-        <div class="space-y-2">
-          <p class="text-xs font-semibold text-zinc-300">Nama 3 Tab Sheet per Toko</p>
-          <div class="flex items-center gap-2.5 bg-[#0A0B0E] p-2 rounded-xl border border-white/[0.08]">
-            <span class="w-20 text-xs font-extrabold tracking-wide pl-1.5 text-amber-400 shrink-0">LICUART</span>
-            <input id="cfgTabLicuart" type="text" placeholder="LICUART" class="flex-1 min-h-[38px] bg-[#13151B] text-white text-xs font-medium px-3 rounded-lg border border-white/[0.08] focus:outline-none focus:border-emerald-500" />
+        <div class="flex flex-col gap-gutter-xs">
+          <p class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Nama 4 Tab Sheet per Toko</p>
+          <div class="flex items-center gap-2 bg-light-surface-container-low p-2 rounded-md">
+            <span class="w-24 font-label text-label-sm text-light-primary shrink-0" data-design-text-token="label-sm">LICUART</span>
+            <input id="cfgTabLicuart" type="text" placeholder="LICUART" class="flex-1 min-h-10 bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm px-3 rounded-sm border border-light-outline-variant/60">
           </div>
-          <div class="flex items-center gap-2.5 bg-[#0A0B0E] p-2 rounded-xl border border-white/[0.08]">
-            <span class="w-20 text-xs font-extrabold tracking-wide pl-1.5 text-sky-400 shrink-0">RIFATH</span>
-            <input id="cfgTabRifath" type="text" placeholder="RIFATH" class="flex-1 min-h-[38px] bg-[#13151B] text-white text-xs font-medium px-3 rounded-lg border border-white/[0.08] focus:outline-none focus:border-emerald-500" />
+          <div class="flex items-center gap-2 bg-light-surface-container-low p-2 rounded-md">
+            <span class="w-24 font-label text-label-sm text-light-secondary shrink-0" data-design-text-token="label-sm">RIFATH</span>
+            <input id="cfgTabRifath" type="text" placeholder="RIFATH" class="flex-1 min-h-10 bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm px-3 rounded-sm border border-light-outline-variant/60">
           </div>
-          <div class="flex items-center gap-2.5 bg-[#0A0B0E] p-2 rounded-xl border border-white/[0.08]">
-            <span class="w-20 text-xs font-extrabold tracking-wide pl-1.5 text-emerald-400 shrink-0">MINTVITE</span>
-            <input id="cfgTabMintvite" type="text" placeholder="MINTVITE" class="flex-1 min-h-[38px] bg-[#13151B] text-white text-xs font-medium px-3 rounded-lg border border-white/[0.08] focus:outline-none focus:border-emerald-500" />
+          <div class="flex items-center gap-2 bg-light-surface-container-low p-2 rounded-md">
+            <span class="w-24 font-label text-label-sm text-light-tertiary shrink-0" data-design-text-token="label-sm">MINTVITE</span>
+            <input id="cfgTabMintvite" type="text" placeholder="MINTVITE" class="flex-1 min-h-10 bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm px-3 rounded-sm border border-light-outline-variant/60">
+          </div>
+          <div class="flex items-center gap-2 bg-light-surface-container-low p-2 rounded-md">
+            <span class="w-24 font-label text-label-sm text-light-primary shrink-0" data-design-text-token="label-sm">PaperFoxPNG</span>
+            <input id="cfgTabPaperfoxpng" type="text" placeholder="PaperFoxPNG" class="flex-1 min-h-10 bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm px-3 rounded-sm border border-light-outline-variant/60">
           </div>
         </div>
-
-        <div class="bg-[#0A0B0E] border border-white/[0.06] rounded-2xl p-3.5 space-y-1.5">
-          <p class="text-xs font-semibold text-zinc-200">Agar Terhubung di File HTML Lokal (HP &amp; PC)</p>
-          <p class="text-xs text-zinc-400 leading-relaxed">
-            1. Buka Google Sheet &rarr; <b>Bagikan</b> &rarr; ubah Akses Umum menjadi <b>Siapa saja yang memiliki link (Pelihat)</b>.<br />
-            2. Buat 3 tab: <b>LICUART</b>, <b>RIFATH</b>, <b>MINTVITE</b>.<br />
-            3. Kolom A: Judul &middot; B: URL Gambar &middot; C: URL Produk &middot; D: Deskripsi.
-          </p>
-        </div>
-
-        <div class="flex gap-2.5">
-          <button type="button" onclick="closeSheetConfigModal()" class="flex-1 h-12 rounded-xl bg-[#1B1E27] hover:bg-[#232735] text-zinc-300 font-semibold text-sm transition-colors">
-            Batal
+        <div class="flex gap-gutter-sm">
+          <button type="button" onclick="closeSheetConfigModal()" class="squishy-btn flex-1 h-12 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-lg">
+            <span data-design-text-token="label-lg">Batal</span>
           </button>
-          <button type="submit" class="flex-1 h-12 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm flex items-center justify-center gap-2 transition-colors">
-            <i class="fas fa-save"></i>
-            <span>Simpan</span>
-          </button>
-        </div>
-
-        <div class="pt-3 border-t border-white/[0.06]">
-          <button type="button" onclick="downloadStandaloneHtml()" class="w-full h-11 rounded-xl bg-[#1B1E27] hover:bg-[#252A38] border border-white/[0.08] text-xs font-semibold text-zinc-200 flex items-center justify-center gap-2 transition-colors">
-            <i class="fas fa-download text-emerald-400"></i>
-            <span>Unduh File index.html Mandiri (Dengan Tautan Ini)</span>
+          <button type="submit" class="squishy-btn flex-1 h-12 rounded-full bg-gradient-to-r from-light-primary to-indigo-soft text-light-on-primary font-label text-label-lg flex items-center justify-center gap-1.5 glossy-pill">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+            <span data-design-text-token="label-lg">Simpan</span>
           </button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ========================================== -->
-  <!-- MODAL KONFIRMASI SIMPAN GOOGLE SHEET       -->
-  <!-- ========================================== -->
-  <div id="confirmMutationModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-end sm:items-center justify-center p-0 sm:p-4" onclick="cancelSheetMutation()">
-    <div class="w-full sm:max-w-sm bg-[#13151B] border-t sm:border border-white/[0.1] rounded-t-3xl sm:rounded-3xl p-5 pb-safe shadow-2xl" onclick="event.stopPropagation()">
-      <div class="w-10 h-1 bg-zinc-700 rounded-full mx-auto mb-4 sm:hidden"></div>
-      <div class="flex items-start justify-between gap-3 mb-4">
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
-            <i class="fas fa-exclamation-triangle"></i>
-          </div>
-          <div>
-            <h3 id="confirmMutationTitle" class="text-base font-bold text-white">Simpan ke Google Sheet?</h3>
-            <p id="confirmMutationSub" class="text-xs text-zinc-400 mt-0.5"></p>
-          </div>
-        </div>
-        <button type="button" onclick="cancelSheetMutation()" class="w-9 h-9 rounded-full bg-[#1B1E27] text-zinc-400 hover:text-white flex items-center justify-center">
-          <i class="fas fa-times text-xs"></i>
-        </button>
-      </div>
-
-      <div id="confirmMutationBody" class="bg-[#0A0B0E] border border-white/[0.06] rounded-2xl p-3.5 space-y-2 text-xs mb-5"></div>
-
-      <div class="grid grid-cols-2 gap-2.5">
-        <button type="button" onclick="cancelSheetMutation()" class="h-12 rounded-xl bg-[#1B1E27] hover:bg-[#242836] text-zinc-200 font-semibold text-sm">
-          Batal
-        </button>
-        <button id="btnConfirmMutation" type="button" onclick="executeSheetMutation()" class="h-12 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm flex items-center justify-center gap-1.5">
-          <i class="fas fa-check"></i>
-          <span>Konfirmasi</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast Notification -->
-  <div id="toast" role="status" aria-live="polite" class="max-w-[90vw] px-4 py-2.5 rounded-full bg-[#1B1E27] text-white text-xs font-medium border border-white/[0.12] shadow-2xl text-center"></div>
+  <div id="toast" role="status" aria-live="polite" class="max-w-[90vw] px-4 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shadow-2xl text-center"></div>
 
 <script>
   // ==============================================================
-  // KONFIGURASI UTAMA (BISA DIEDIT LANGSUNG DI FILE HTML LOKAL)
+  // KONFIGURASI UTAMA
   // ==============================================================
   const APP_PIN = "3131";
-  const DEFAULT_SHEET_URL = ""; // Tempel tautan Google Sheet Anda di sini jika ingin tertanam permanen di file HTML lokal
+  const DEFAULT_SHEET_URL = "";
   const DEFAULT_SHEET_TABS = {
     licuart: "LICUART",
     rifath: "RIFATH",
-    mintvite: "MINTVITE"
+    mintvite: "MINTVITE",
+    paperfoxpng: "PaperFoxPNG"
   };
-
-  // Konfigurasi Firebase Auth (aktif otomatis hanya saat dibuka via https:// untuk Edit langsung & Sheet privat)
-  const FIREBASE_CONFIG = {
-    projectId: "gen-lang-client-0324174418",
-    appId: "1:586863960633:web:e2534abb8da72d6ac7e3e8",
-    apiKey: "AIzaSyAENVv7DtiOYa8i-ANvT0emoRMp7RwTXkI",
-    authDomain: "gen-lang-client-0324174418.firebaseapp.com",
-    storageBucket: "gen-lang-client-0324174418.firebasestorage.app",
-    messagingSenderId: "586863960633"
-  };
-
   const AUTH_PIN_KEY = "LICUART_AUTH_PIN";
   const UNIFIED_CONFIG_KEY = "LICUART_UNIFIED_SHEET_CONFIG_V2";
-  const IS_LOCAL_FILE = window.location.protocol === "file:";
 
   const STORES = {
-    licuart: {
-      key: "licuart",
-      name: "LICUART",
-      emailSubject: "LICUART You made a sale on Etsy",
-      accentText: "text-amber-400",
-      accentBtn: "bg-amber-500 hover:bg-amber-400 text-zinc-950",
-      cardTopLine: "absolute top-0 left-0 right-0 h-3 bg-gradient-to-r from-amber-600 via-yellow-400 to-zinc-950 rounded-t-2xl",
-      cardStudioBadge: "text-[9px] font-extrabold text-amber-300 bg-gradient-to-r from-zinc-950 via-zinc-900 to-amber-950 px-2.5 py-0.5 rounded-full tracking-wider border border-amber-500/40",
-      cardLinkText: "text-[9px] font-bold text-amber-700 break-all leading-snug my-1.5"
-    },
-    rifath: {
-      key: "rifath",
-      name: "RIFATH",
-      emailSubject: "Rifat You made a sale on Etsy",
-      accentText: "text-sky-400",
-      accentBtn: "bg-sky-500 hover:bg-sky-400 text-zinc-950",
-      cardTopLine: "absolute top-0 left-0 right-0 h-3 bg-gradient-to-r from-blue-600 via-cyan-400 to-slate-900 rounded-t-2xl",
-      cardStudioBadge: "text-[9px] font-extrabold text-cyan-300 bg-gradient-to-r from-slate-950 via-blue-950 to-cyan-950 px-2.5 py-0.5 rounded-full tracking-wider border border-cyan-500/40",
-      cardLinkText: "text-[9px] font-bold text-blue-700 break-all leading-snug my-1.5"
-    },
-    mintvite: {
-      key: "mintvite",
-      name: "MINTVITE",
-      emailSubject: "MINTVITE You made a sale on Etsy",
-      accentText: "text-emerald-400",
-      accentBtn: "bg-emerald-500 hover:bg-emerald-400 text-zinc-950",
-      cardTopLine: "absolute top-0 left-0 right-0 h-3 bg-gradient-to-r from-emerald-600 via-teal-400 to-teal-950 rounded-t-2xl",
-      cardStudioBadge: "text-[9px] font-extrabold text-emerald-300 bg-gradient-to-r from-teal-950 via-emerald-950 to-green-950 px-2.5 py-0.5 rounded-full tracking-wider border border-emerald-500/40",
-      cardLinkText: "text-[9px] font-bold text-emerald-700 break-all leading-snug my-1.5"
-    }
+    licuart: { key: "licuart", name: "LICUART", emailSubject: "LICUART You made a sale on Etsy" },
+    rifath: { key: "rifath", name: "RIFATH", emailSubject: "Rifat You made a sale on Etsy" },
+    mintvite: { key: "mintvite", name: "MINTVITE", emailSubject: "MINTVITE You made a sale on Etsy" },
+    paperfoxpng: { key: "paperfoxpng", name: "PaperFoxPNG", emailSubject: "PaperFoxPNG You made a sale on Etsy" }
   };
+
+  // Sample products shown cleanly when no live Google Sheet URL is connected yet
+  const SAMPLE_PRODUCTS = [
+    {
+      rowIndex: 2,
+      title: "Wedding Invitation Floral Bundle",
+      imageUrl: "",
+      productUrl: "https://www.etsy.com/listing/licuart-floral-bundle",
+      description: "Paket template undangan digital elegan siap edit di Canva lengkap dengan panduan warna."
+    },
+    {
+      rowIndex: 3,
+      title: "Minimalist Planner 2027 PDF",
+      imageUrl: "",
+      productUrl: "https://www.etsy.com/listing/licuart-planner-2027",
+      description: "Kalender dan perencana harian interaktif dengan hyperlink bulanan untuk GoodNotes & Notability."
+    },
+    {
+      rowIndex: 4,
+      title: "Aesthetic Clipart Watercolor Set",
+      imageUrl: "",
+      productUrl: "https://www.etsy.com/listing/licuart-clipart-set",
+      description: "Koleksi 45 ilustrasi PNG transparan resolusi tinggi 300 DPI untuk kebutuhan cetak dan digital."
+    }
+  ];
 
   // ==============================================================
   // STATE APLIKASI
   // ==============================================================
   let currentStore = "licuart";
   let currentMode = "home"; // home | produk | edit
-  let products = [];
+  let products = [...SAMPLE_PRODUCTS];
   let sheetTitle = "";
   let resolvedTabName = "";
-  let availableTabs = [];
-  let detectedColumnMap = { title: 0, imageUrl: 1, productUrl: 2, description: 3, maxColIndex: 3 };
   let fetchError = null;
-  let needsGoogleSignIn = false;
   let isLoading = false;
-
-  // Strictly in-memory Google OAuth access token (never stored in localStorage/sessionStorage)
-  let googleUser = null;
-  let googleAccessToken = null;
-  let isSigningIn = false;
-  let firebaseAuthInstance = null;
-  let googleAuthProvider = null;
-
   let currentModalProduct = null;
-  let pendingMutation = null;
   let pinBuffer = "";
   let toastTimer = null;
 
   // ==============================================================
-  // SAFE STORAGE HELPERS (AMAN DI FILE:// LOKAL)
+  // SAFE STORAGE HELPERS
   // ==============================================================
   function safeGetStorage(key) {
     try { return localStorage.getItem(key); } catch (e) { return null; }
@@ -736,28 +706,30 @@
           tabs: {
             licuart: (parsed.tabs && parsed.tabs.licuart) || DEFAULT_SHEET_TABS.licuart,
             rifath: (parsed.tabs && parsed.tabs.rifath) || DEFAULT_SHEET_TABS.rifath,
-            mintvite: (parsed.tabs && parsed.tabs.mintvite) || DEFAULT_SHEET_TABS.mintvite
+            mintvite: (parsed.tabs && parsed.tabs.mintvite) || DEFAULT_SHEET_TABS.mintvite,
+            paperfoxpng: (parsed.tabs && parsed.tabs.paperfoxpng) || DEFAULT_SHEET_TABS.paperfoxpng
           }
         };
       }
     } catch (e) {}
-    return {
-      sheetUrl: (DEFAULT_SHEET_URL || "").trim(),
-      tabs: { ...DEFAULT_SHEET_TABS }
-    };
+    return { sheetUrl: (DEFAULT_SHEET_URL || "").trim(), tabs: { ...DEFAULT_SHEET_TABS } };
   }
-
   let sheetConfig = loadUnifiedConfig();
-
   function saveUnifiedConfig(next) {
     sheetConfig = next;
     safeSetStorage(UNIFIED_CONFIG_KEY, JSON.stringify(next));
-    updateHeaderSheetIndicator();
   }
 
-  function getCacheKey(storeKey) {
-    return storeKey + "_sheet_products_cache_v2";
-  }
+  // ==============================================================
+  // SQUISHY JELLY BOUNCE ON CLICK / TAP
+  // ==============================================================
+  document.addEventListener("click", function (e) {
+    const target = e.target.closest(".squishy-btn, .squishy-card");
+    if (!target) return;
+    target.classList.remove("is-bouncing");
+    void target.offsetWidth;
+    target.classList.add("is-bouncing");
+  });
 
   // ==============================================================
   // PARSER TAUTAN GOOGLE SHEET
@@ -765,373 +737,120 @@
   function isAppsScriptUrl(url) {
     return /script\.google\.com/i.test((url || "").trim());
   }
-
   function parseGoogleSheetUrl(input) {
     const trimmed = (input || "").trim();
     if (!trimmed || isAppsScriptUrl(trimmed)) return null;
     const match = trimmed.match(/docs\.google\.com\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/i);
     if (match && match[1]) {
-      const gidMatch = trimmed.match(/[?#&]gid=(\d+)/i);
       return {
         spreadsheetId: match[1],
-        gid: gidMatch ? gidMatch[1] : null,
         normalizedUrl: "https://docs.google.com/spreadsheets/d/" + match[1] + "/edit"
       };
     }
     if (/^[a-zA-Z0-9-_]{20,}$/.test(trimmed)) {
       return {
         spreadsheetId: trimmed,
-        gid: null,
         normalizedUrl: "https://docs.google.com/spreadsheets/d/" + trimmed + "/edit"
       };
     }
     return null;
   }
 
-  // ==============================================================
-  // FIREBASE AUTH (ONLINE ONLY — TIDAK MENGGANGGU HTML LOKAL)
-  // ==============================================================
-  function initOnlineGoogleAuth() {
-    if (IS_LOCAL_FILE || typeof window.firebase === "undefined") return;
-    try {
-      if (!firebase.apps.length) {
-        firebase.initializeApp(FIREBASE_CONFIG);
-      }
-      firebaseAuthInstance = firebase.auth();
-      googleAuthProvider = new firebase.auth.GoogleAuthProvider();
-      googleAuthProvider.addScope("https://www.googleapis.com/auth/spreadsheets");
-
-      firebaseAuthInstance.onAuthStateChanged(function (user) {
-        if (user && googleAccessToken) {
-          googleUser = user;
-        } else if (!isSigningIn) {
-          googleUser = null;
-          googleAccessToken = null;
-        }
-        renderCurrentView();
-      });
-    } catch (err) {
-      console.warn("Firebase Auth dilewati:", err);
-    }
-  }
-
-  async function signInWithGoogle() {
-    if (IS_LOCAL_FILE) {
-      showToast("Login Google hanya aktif jika dibuka lewat link web. Di file lokal, cukup atur akses Sheet ke 'Siapa saja yang memiliki link'.");
-      return;
-    }
-    if (!firebaseAuthInstance || !googleAuthProvider) {
-      showToast("Layanan login Google belum siap.");
-      return;
-    }
-    isSigningIn = true;
-    renderCurrentView();
-    try {
-      const result = await firebaseAuthInstance.signInWithPopup(googleAuthProvider);
-      const token = result.credential && result.credential.accessToken;
-      if (!token) throw new Error("Gagal mendapatkan izin Google Sheets.");
-      googleUser = result.user;
-      googleAccessToken = token;
-      needsGoogleSignIn = false;
-      showToast("Terhubung sebagai " + (result.user.email || "Akun Google"));
-      await fetchProducts(true);
-    } catch (err) {
-      if (!String(err.message || "").includes("popup-closed-by-user")) {
-        showToast("Gagal masuk dengan Google.");
-      }
-    } finally {
-      isSigningIn = false;
-      renderCurrentView();
-    }
-  }
-
-  async function logoutGoogle() {
-    googleAccessToken = null;
-    googleUser = null;
-    try {
-      if (firebaseAuthInstance) await firebaseAuthInstance.signOut();
-    } catch (e) {}
-    showToast("Keluar dari akun Google.");
-    renderCurrentView();
-  }
-
-  // ==============================================================
-  // DETEKSI KOLOM & PEMBACAAN DATA GOOGLE SHEET
-  // (JSONP GVIZ UNTUK FILE:// LOKAL & SHEETS API V4 UNTUK ONLINE)
-  // ==============================================================
-  function detectColumns(row) {
-    const norm = (row || []).map(c => String(c || "").trim().toLowerCase());
-    let titleIdx = -1, imgIdx = -1, prodIdx = -1, descIdx = -1;
-
-    norm.forEach((cell, idx) => {
-      if (!cell) return;
-      if (titleIdx === -1 && /(judul|title|nama|name|produk|kode)/i.test(cell) && !/(url|link|gambar|image|foto)/i.test(cell)) {
-        titleIdx = idx;
-      } else if (imgIdx === -1 && /(image|gambar|foto|photo|img|thumb)/i.test(cell)) {
-        imgIdx = idx;
-      } else if (prodIdx === -1 && /(product\s*url|product\s*link|link\s*produk|url\s*produk|canva|qr|link|url)/i.test(cell) && !/(image|gambar|foto|img)/i.test(cell)) {
-        prodIdx = idx;
-      } else if (descIdx === -1 && /(desc|deskripsi|keterangan|catatan|detail|note|text)/i.test(cell)) {
-        descIdx = idx;
-      }
-    });
-
-    const matches = [titleIdx, imgIdx, prodIdx, descIdx].filter(i => i !== -1).length;
-    if (matches >= 2) {
-      const used = new Set([titleIdx, imgIdx, prodIdx, descIdx].filter(i => i !== -1));
-      const free = (fb) => {
-        if (!used.has(fb)) { used.add(fb); return fb; }
-        let i = 0; while (used.has(i)) i++; used.add(i); return i;
-      };
-      const t = titleIdx !== -1 ? titleIdx : free(0);
-      const im = imgIdx !== -1 ? imgIdx : free(1);
-      const pr = prodIdx !== -1 ? prodIdx : free(2);
-      const de = descIdx !== -1 ? descIdx : free(3);
-      return {
-        isHeader: true,
-        map: { title: t, imageUrl: im, productUrl: pr, description: de, maxColIndex: Math.max(t, im, pr, de) }
-      };
-    }
-
-    return {
-      isHeader: false,
-      map: { title: 0, imageUrl: 1, productUrl: 2, description: 3, maxColIndex: 3 }
-    };
-  }
-
-  function rowsToProducts(rows, firstSheetRow) {
-    if (!rows || !rows.length) {
-      return { items: [], map: { title: 0, imageUrl: 1, productUrl: 2, description: 3, maxColIndex: 3 } };
-    }
-    const det = detectColumns(rows[0]);
-    const startIdx = det.isHeader ? 1 : 0;
-    const items = [];
-    for (let i = startIdx; i < rows.length; i++) {
-      const r = rows[i] || [];
-      const title = String(r[det.map.title] || "").trim();
-      const imageUrl = String(r[det.map.imageUrl] || "").trim();
-      const productUrl = String(r[det.map.productUrl] || "").trim();
-      const description = String(r[det.map.description] || "").trim();
-      if (!title && !imageUrl && !productUrl && !description) continue;
-      items.push({
-        rowIndex: firstSheetRow + i,
-        title,
-        imageUrl,
-        productUrl,
-        description
-      });
-    }
-    return { items, map: det.map };
-  }
-
-  // METODE 1: JSONP GViz — BEKERJA 100% DI FILE HTML LOKAL (file://) TANPA CORS!
   function fetchViaGvizJsonp(spreadsheetId, tabName) {
     return new Promise((resolve, reject) => {
       const cbName = "__licuartGvizCb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
       const script = document.createElement("script");
       let settled = false;
-
       const cleanup = () => {
         try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
         if (script.parentNode) script.parentNode.removeChild(script);
       };
-
       const timeoutId = setTimeout(() => {
         if (settled) return;
         settled = true;
         cleanup();
-        reject(new Error("Waktu tunggu Google Sheet habis. Pastikan koneksi internet aktif dan akses Sheet dibuka untuk 'Siapa saja yang memiliki link'."));
-      }, 12000);
-
+        reject(new Error("Waktu tunggu Google Sheet habis."));
+      }, 10000);
       window[cbName] = function (resp) {
         if (settled) return;
         settled = true;
         clearTimeout(timeoutId);
         cleanup();
-
         if (!resp || resp.status === "error" || !resp.table) {
-          const reason = resp && resp.errors && resp.errors[0] ? resp.errors[0].detailed_message || resp.errors[0].message : "";
-          reject(new Error(reason || ("Gagal membaca tab \"" + tabName + "\". Pastikan nama tab ada di Google Sheet dan akses Sheet dibuka untuk publik (Pelihat).")));
+          reject(new Error("Gagal membaca tab \"" + tabName + "\"."));
           return;
         }
-
-        const colLabels = (resp.table.cols || []).map(c => String((c && c.label) || "").trim());
-        const hasColLabels = colLabels.some(l => l.length > 0);
         const dataRows = (resp.table.rows || []).map(r =>
-          ((r && r.c) || []).map(cell => {
-            if (!cell) return "";
-            if (cell.v !== null && cell.v !== undefined) return String(cell.v);
-            if (cell.f !== null && cell.f !== undefined) return String(cell.f);
-            return "";
-          })
+          ((r && r.c) || []).map(cell => (cell && (cell.v ?? cell.f)) ? String(cell.v ?? cell.f) : "")
         );
-
-        const combined = hasColLabels ? [colLabels, ...dataRows] : dataRows;
-        const parsed = rowsToProducts(combined, 1);
-        resolve({
-          items: parsed.items,
-          map: parsed.map,
-          sheetTitle: "Google Sheet",
-          tabName: tabName,
-          availableTabs: []
-        });
+        const items = dataRows
+          .filter(r => r.some(v => String(v).trim() !== ""))
+          .map((r, i) => ({
+            rowIndex: i + 2,
+            title: String(r[0] || "").trim(),
+            imageUrl: String(r[1] || "").trim(),
+            productUrl: String(r[2] || "").trim(),
+            description: String(r[3] || "").trim()
+          }));
+        resolve({ items, sheetTitle: "Google Sheet", tabName });
       };
-
-      script.onerror = function () {
+      script.onerror = () => {
         if (settled) return;
         settled = true;
         clearTimeout(timeoutId);
         cleanup();
-        reject(new Error("Google Sheet tidak dapat dibaca langsung (kemungkinan masih privat / dibatasi). Ubah izin Bagikan ke 'Siapa saja yang memiliki link (Pelihat)'."));
+        reject(new Error("Pastikan izin Bagikan Sheet diset ke 'Siapa saja yang memiliki link'."));
       };
-
       const tqx = "out:json;responseHandler:" + cbName;
-      const url = "https://docs.google.com/spreadsheets/d/" + encodeURIComponent(spreadsheetId) +
+      script.src = "https://docs.google.com/spreadsheets/d/" + encodeURIComponent(spreadsheetId) +
         "/gviz/tq?tqx=" + encodeURIComponent(tqx) +
         "&sheet=" + encodeURIComponent(tabName) +
         "&_t=" + Date.now();
-
-      script.src = url;
       document.head.appendChild(script);
     });
-  }
-
-  // METODE 2: Google Sheets API v4 (Aktif saat login Google di mode online)
-  async function fetchViaSheetsApi(spreadsheetId, preferredTab) {
-    const metaRes = await fetch(
-      "https://sheets.googleapis.com/v4/spreadsheets/" + spreadsheetId + "?fields=properties.title,sheets(properties(sheetId,title))",
-      { headers: { Authorization: "Bearer " + googleAccessToken } }
-    );
-    if (metaRes.status === 401 || metaRes.status === 403) {
-      googleAccessToken = null;
-      needsGoogleSignIn = true;
-      throw new Error("Sesi Google berakhir atau akun belum memiliki izin akses ke Sheet ini.");
-    }
-    if (!metaRes.ok) throw new Error("Gagal membuka Google Sheet (HTTP " + metaRes.status + ").");
-
-    const meta = await metaRes.json();
-    const title = (meta.properties && meta.properties.title) || "Google Sheet";
-    const tabs = (meta.sheets || []).map(s => (s.properties && s.properties.title) || "").filter(Boolean);
-    availableTabs = tabs;
-
-    const target = preferredTab.trim().toLowerCase();
-    let chosen = tabs.find(t => t.trim().toLowerCase() === target) ||
-      tabs.find(t => t.trim().toLowerCase().includes(target) || target.includes(t.trim().toLowerCase()));
-
-    if (!chosen) {
-      throw new Error("Tab \"" + preferredTab + "\" tidak ditemukan di \"" + title + "\". Tab tersedia: " + tabs.join(", ") + ".");
-    }
-
-    const escaped = "'" + chosen.replace(/'/g, "''") + "'";
-    const valRes = await fetch(
-      "https://sheets.googleapis.com/v4/spreadsheets/" + spreadsheetId + "/values/" + encodeURIComponent(escaped + "!A1:Z2000"),
-      { headers: { Authorization: "Bearer " + googleAccessToken } }
-    );
-    if (!valRes.ok) throw new Error("Gagal membaca isi tab " + chosen + ".");
-
-    const valJson = await valRes.json();
-    const parsed = rowsToProducts(valJson.values || [], 1);
-    return {
-      items: parsed.items,
-      map: parsed.map,
-      sheetTitle: title,
-      tabName: chosen,
-      availableTabs: tabs
-    };
   }
 
   async function fetchProducts(force) {
     const parsedUrl = parseGoogleSheetUrl(sheetConfig.sheetUrl);
     const targetTab = (sheetConfig.tabs[currentStore] || STORES[currentStore].name).trim();
-    const cacheKey = getCacheKey(currentStore);
-
     fetchError = null;
-    needsGoogleSignIn = false;
-
     if (!parsedUrl) {
-      products = [];
+      products = [...SAMPLE_PRODUCTS];
       sheetTitle = "";
       resolvedTabName = targetTab;
-      isLoading = false;
-      updateMetaStrip();
+      updateHeroSummary();
       renderCurrentView();
       return;
     }
-
-    let hadCache = false;
-    const cached = safeGetStorage(cacheKey);
-    if (cached && !force) {
-      try {
-        products = JSON.parse(cached);
-        hadCache = true;
-        renderCurrentView();
-      } catch (e) {
-        safeRemoveStorage(cacheKey);
-      }
-    }
-
-    if (!hadCache || force) {
-      isLoading = true;
-      setLoadingUI(true);
-    }
-
+    isLoading = true;
+    document.getElementById("loadingBox").classList.remove("hidden");
     try {
-      const res = googleAccessToken
-        ? await fetchViaSheetsApi(parsedUrl.spreadsheetId, targetTab)
-        : await fetchViaGvizJsonp(parsedUrl.spreadsheetId, targetTab);
-
+      const res = await fetchViaGvizJsonp(parsedUrl.spreadsheetId, targetTab);
       products = res.items;
-      detectedColumnMap = res.map;
       sheetTitle = res.sheetTitle;
       resolvedTabName = res.tabName;
-      safeSetStorage(cacheKey, JSON.stringify(products));
-      if (force) showToast("Data tab " + resolvedTabName + " berhasil diperbarui.");
+      if (force) showToast("Data tab " + resolvedTabName + " diperbarui.");
     } catch (err) {
-      fetchError = (err && err.message) || "Gagal memuat data Google Sheet.";
-      if (!IS_LOCAL_FILE && !googleAccessToken) {
-        needsGoogleSignIn = true;
-      }
-      if (!hadCache) products = [];
+      fetchError = (err && err.message) || "Gagal memuat Google Sheet.";
     } finally {
       isLoading = false;
-      setLoadingUI(false);
-      updateMetaStrip();
+      document.getElementById("loadingBox").classList.add("hidden");
+      updateHeroSummary();
       renderCurrentView();
     }
   }
 
-  function setLoadingUI(loading) {
-    const box = document.getElementById("loadingBox");
-    const icon = document.getElementById("refreshIcon");
-    if (box) box.classList.toggle("hidden", !(loading && products.length === 0));
-    if (icon) icon.classList.toggle("fa-spin", loading);
-  }
-
-  function updateMetaStrip() {
-    const strip = document.getElementById("metaStrip");
+  function updateHeroSummary() {
+    document.getElementById("heroCountValue").textContent = String(products.length);
     const hasSheet = Boolean(parseGoogleSheetUrl(sheetConfig.sheetUrl));
-    if (!strip) return;
-    if (hasSheet && !fetchError && currentMode !== "edit") {
-      strip.classList.remove("hidden");
-      document.getElementById("metaSheetTitle").textContent = sheetTitle || "Google Sheet";
-      document.getElementById("metaTabName").textContent = resolvedTabName || sheetConfig.tabs[currentStore];
-      document.getElementById("metaCount").textContent = products.length + " item";
-    } else {
-      strip.classList.add("hidden");
-    }
-  }
-
-  function updateHeaderSheetIndicator() {
-    const btn = document.getElementById("btnHeaderSheet");
-    if (!btn) return;
-    const configured = Boolean(parseGoogleSheetUrl(sheetConfig.sheetUrl));
-    btn.className = configured
-      ? "w-10 h-10 rounded-xl bg-[#13151B] border border-emerald-500/40 text-emerald-400 hover:bg-[#1B1E27] flex items-center justify-center transition-colors"
-      : "w-10 h-10 rounded-xl bg-[#13151B] border border-white/[0.1] text-zinc-400 hover:text-white flex items-center justify-center transition-colors";
+    document.getElementById("heroStatusBadge").textContent = hasSheet ? "Live Sheet" : "Mode Demo";
+    document.getElementById("heroSubtitle").textContent = hasSheet
+      ? (sheetTitle || "Google Sheet") + " · Tab " + (resolvedTabName || sheetConfig.tabs[currentStore])
+      : "Tampilan katalog " + STORES[currentStore].name + " · Tekan tombol untuk animasi lentur";
   }
 
   // ==============================================================
-  // BUKA APLIKASI GMAIL OTOMATIS (HP ANDROID, IPHONE & PC)
+  // GMAIL COMPOSE
   // ==============================================================
   function buildGmailWebUrl(subject, body) {
     const params = new URLSearchParams();
@@ -1141,67 +860,27 @@
     if (body) params.set("body", body);
     return "https://mail.google.com/mail/?" + params.toString();
   }
-
-  function triggerLinkClick(url, newTab) {
+  function openGmailCompose(subject, body) {
+    const gmailWebUrl = buildGmailWebUrl(subject, String(body || ""));
     const a = document.createElement("a");
-    a.href = url;
-    if (newTab) {
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-    }
+    a.href = gmailWebUrl;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
   }
-
-  function openGmailCompose(subject, body) {
-    const cleanBody = String(body || "").replace(/\r?\n/g, "\n");
-    const gmailWebUrl = buildGmailWebUrl(subject, cleanBody);
-    const ua = navigator.userAgent || "";
-    const isAndroid = /Android/i.test(ua);
-    const isIOS = /iPhone|iPad|iPod/i.test(ua);
-
-    if (isAndroid) {
-      // Android Intent: langsung buka aplikasi Gmail (com.google.android.gm) + fallback Gmail Web
-      const intentUrl =
-        "intent:#Intent;action=android.intent.action.SEND;type=text/plain;" +
-        "package=com.google.android.gm;" +
-        "S.android.intent.extra.SUBJECT=" + encodeURIComponent(subject) + ";" +
-        "S.android.intent.extra.TEXT=" + encodeURIComponent(cleanBody) + ";" +
-        "S.browser_fallback_url=" + encodeURIComponent(gmailWebUrl) + ";end";
-      window.location.href = intentUrl;
-      return;
-    }
-
-    if (isIOS) {
-      // iPhone/iPad: langsung buka aplikasi Gmail (googlegmail://) + fallback Gmail Web
-      const iosUrl = "googlegmail:///co?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(cleanBody);
-      const started = Date.now();
-      window.location.href = iosUrl;
-      setTimeout(() => {
-        if (document.visibilityState === "visible" && Date.now() - started < 1600) {
-          triggerLinkClick(gmailWebUrl, true);
-        }
-      }, 900);
-      return;
-    }
-
-    // PC / Desktop: langsung buka halaman tulis pesan Gmail di tab baru
-    triggerLinkClick(gmailWebUrl, true);
-  }
-
   function shareProductViaGmail(index) {
     const item = products[index];
     if (!item) return;
     openGmailCompose(STORES[currentStore].emailSubject, item.description || "");
   }
-
   function openBlankGmail() {
     openGmailCompose(STORES[currentStore].emailSubject, "");
   }
 
   // ==============================================================
-  // RENDER TAMPILAN UTAMA (HOME / PRODUK / EDIT)
+  // RENDER TAMPILAN PRODUK (GLOSSY CARDS + SQUISHY BUTTONS)
   // ==============================================================
   function escapeHtml(str) {
     return String(str || "")
@@ -1212,259 +891,50 @@
       .replace(/'/g, "&#39;");
   }
 
-  function renderGoogleSignInButtonHtml(label) {
-    return `
-      <button type="button" onclick="signInWithGoogle()" ${isSigningIn ? "disabled" : ""} class="gsi-material-button w-full">
-        <svg viewBox="0 0 48 48" class="w-[18px] h-[18px] shrink-0">
-          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
-          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
-          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
-          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
-        </svg>
-        <span>${isSigningIn ? "Menghubungkan..." : (label || "Sign in with Google")}</span>
-      </button>
-    `;
-  }
-
-  function renderUnconfiguredOrErrorHtml() {
-    const store = STORES[currentStore];
-    const hasSheet = Boolean(parseGoogleSheetUrl(sheetConfig.sheetUrl));
-
-    if (!hasSheet) {
-      return `
-        <div class="bg-[#13151B] border border-white/[0.08] rounded-2xl p-5 space-y-4">
-          <div class="flex items-start gap-3">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
-              <i class="fas fa-table text-base"></i>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-white">Hubungkan 1 Google Sheet untuk 3 Toko</h3>
-              <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
-                Tempel satu tautan Google Sheet dengan 3 tab sheet (<b>${escapeHtml(sheetConfig.tabs.licuart)}</b>, <b>${escapeHtml(sheetConfig.tabs.rifath)}</b>, <b>${escapeHtml(sheetConfig.tabs.mintvite)}</b>).
-              </p>
-            </div>
-          </div>
-
-          <form onsubmit="quickConnectSheet(event)" class="space-y-2.5">
-            <input id="quickSheetInput" type="text" placeholder="https://docs.google.com/spreadsheets/d/..." class="w-full min-h-[44px] bg-[#0A0B0E] text-white text-xs px-3.5 py-2.5 rounded-xl border border-white/[0.1] focus:outline-none focus:border-emerald-500 placeholder:text-zinc-600" />
-            <div class="flex gap-2">
-              <button type="submit" class="flex-1 h-11 rounded-xl font-bold text-xs transition-colors ${store.accentBtn}">Hubungkan Sheet</button>
-              <button type="button" onclick="openSheetConfigModal()" class="h-11 px-4 rounded-xl bg-[#1B1E27] hover:bg-[#252A38] text-zinc-200 font-semibold text-xs whitespace-nowrap">Atur Tab</button>
-            </div>
-          </form>
-
-          <p class="text-[11px] text-zinc-500 leading-relaxed">
-            Pastikan izin Google Sheet diatur ke <b>Siapa saja yang memiliki link (Pelihat)</b> agar langsung terbaca di HTML lokal HP &amp; PC.
-          </p>
-        </div>
-      `;
-    }
-
-    if (fetchError) {
-      return `
-        <div class="bg-[#13151B] border border-amber-500/35 rounded-2xl p-5 space-y-3.5">
-          <div class="flex items-start gap-3">
-            <i class="fas fa-exclamation-circle text-amber-400 text-lg mt-0.5 shrink-0"></i>
-            <div>
-              <h3 class="text-sm font-bold text-white">Tidak Dapat Membaca Tab ${escapeHtml(sheetConfig.tabs[currentStore])}</h3>
-              <p class="text-xs text-zinc-300 mt-1 leading-relaxed">${escapeHtml(fetchError)}</p>
-            </div>
-          </div>
-
-          <div class="bg-[#0A0B0E] border border-white/[0.06] rounded-xl p-3 text-[11px] text-zinc-400 leading-relaxed">
-            <b>Cek Cepat:</b> Buka Google Sheet &rarr; klik <b>Bagikan</b> &rarr; ubah Akses Umum ke <b>Siapa saja yang memiliki link (Pelihat)</b>, dan pastikan nama tab bawah sesuai (<b>${escapeHtml(sheetConfig.tabs[currentStore])}</b>).
-          </div>
-
-          <div class="space-y-2">
-            ${(!IS_LOCAL_FILE && needsGoogleSignIn) ? renderGoogleSignInButtonHtml("Sign in with Google") : ""}
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" onclick="openSheetConfigModal()" class="h-11 rounded-xl bg-[#1B1E27] hover:bg-[#252A38] text-zinc-200 text-xs font-semibold">Ubah Tautan / Tab</button>
-              <button type="button" onclick="forceRefresh()" class="h-11 rounded-xl bg-[#1B1E27] hover:bg-[#252A38] text-zinc-200 text-xs font-semibold">Coba Lagi</button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    return "";
-  }
-
   function renderProductCardHtml(item, realIndex) {
-    const store = STORES[currentStore];
-    const hasImg = Boolean(item.imageUrl);
+    const isEven = realIndex % 2 === 0;
+    const gradientClass = isEven
+      ? "from-light-secondary to-azure-deep"
+      : "from-azure-deep to-indigo-soft";
     return `
-      <article class="bg-[#13151B] border border-white/[0.08] rounded-2xl p-3.5 transition-colors hover:border-white/[0.14]">
-        <div class="flex gap-3.5 items-start">
+      <article class="squishy-card rounded-lg p-3.5 bg-gradient-to-r ${gradientClass} text-light-on-primary glossy-cushion flex flex-col gap-2">
+        <div class="flex items-start justify-between gap-2.5">
+          <div class="min-w-0 flex-1">
+            <h3 class="font-headline text-title-md text-light-on-primary truncate" data-design-text-token="title-md">${escapeHtml(item.title || "Tanpa Judul")}</h3>
+            <p class="font-body text-body-sm text-light-on-primary ${currentMode === 'home' ? 'line-clamp-1' : 'line-clamp-2'} mt-0.5" data-design-text-token="body-sm">${escapeHtml(item.description || "Tidak ada deskripsi.")}</p>
+          </div>
           <button
             type="button"
             onclick="openProductModalByIndex(${realIndex})"
             aria-label="Buka kartu QR ${escapeHtml(item.title)}"
-            class="relative w-24 h-24 rounded-xl overflow-hidden bg-[#1B1E27] border border-white/[0.08] shrink-0 group"
+            class="squishy-btn w-10 h-10 rounded-md bg-light-surface-container-lowest/25 text-light-on-primary flex items-center justify-center shrink-0"
           >
-            ${hasImg ? `
-              <img
-                src="${escapeHtml(item.imageUrl)}"
-                alt="${escapeHtml(item.title || 'Produk')}"
-                referrerpolicy="no-referrer"
-                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
-                class="w-full h-full object-cover"
-              />
-              <div class="hidden w-full h-full flex flex-col items-center justify-center p-2 text-zinc-500 bg-[#1B1E27]">
-                <i class="fas fa-image text-base mb-1 opacity-60"></i>
-                <span class="text-[10px] text-center leading-tight line-clamp-2">${escapeHtml(item.title || 'Tanpa Foto')}</span>
-              </div>
-            ` : `
-              <div class="w-full h-full flex flex-col items-center justify-center p-2 text-zinc-500 bg-[#1B1E27]">
-                <i class="fas fa-image text-base mb-1 opacity-60"></i>
-                <span class="text-[10px] text-center leading-tight line-clamp-2">${escapeHtml(item.title || 'Tanpa Foto')}</span>
-              </div>
-            `}
-            <span class="absolute bottom-1.5 right-1.5 w-6 h-6 rounded-lg bg-black/75 text-white flex items-center justify-center">
-              <i class="fas fa-qrcode text-[11px]"></i>
-            </span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_2</span>
           </button>
+        </div>
 
-          <div class="flex-1 min-w-0 flex flex-col justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-bold text-white leading-snug break-words">${escapeHtml(item.title || "Tanpa Judul")}</h3>
-              <p class="text-xs text-zinc-400 leading-relaxed line-clamp-3 break-words mt-1">${escapeHtml(item.description || "Tidak ada deskripsi.")}</p>
-            </div>
-
-            <!-- Baris Aksi Cepat: Salin & Kirim Gmail -->
-            <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/[0.06]">
-              <div class="flex items-center gap-0.5 -ml-1">
-                <button type="button" onclick="copyProductField(${realIndex}, 'productUrl', 'Link Produk')" title="Salin Link Produk" aria-label="Salin Link Produk" class="w-10 h-10 rounded-xl flex items-center justify-center hover:bg-white/[0.06] ${store.accentText}">
-                  <i class="fas fa-link text-sm"></i>
-                </button>
-                <button type="button" onclick="copyProductField(${realIndex}, 'title', 'Judul')" title="Salin Judul" aria-label="Salin Judul" class="w-10 h-10 rounded-xl text-zinc-400 hover:text-white hover:bg-white/[0.06] flex items-center justify-center">
-                  <i class="far fa-copy text-sm"></i>
-                </button>
-                <button type="button" onclick="copyProductField(${realIndex}, 'description', 'Deskripsi')" title="Salin Deskripsi" aria-label="Salin Deskripsi" class="h-10 px-2 rounded-xl text-zinc-400 hover:text-white hover:bg-white/[0.06] flex items-center justify-center text-[11px] font-semibold">
-                  Teks
-                </button>
-              </div>
-
-              <!-- TOMBOL KIRIM KE EMAIL (OTOMATIS BUKA GMAIL HP/PC) -->
-              <button
-                type="button"
-                onclick="shareProductViaGmail(${realIndex})"
-                title="Kirim ke Email (Buka Gmail)"
-                class="h-10 px-3 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/35 text-red-300 hover:text-red-200 text-xs font-bold inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap transition-colors"
-              >
-                <i class="fas fa-envelope text-xs"></i>
-                <span>Kirim Gmail</span>
-              </button>
-            </div>
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-light-surface-container-lowest/25">
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="copyProductField(${realIndex}, 'productUrl', 'Link Produk')" aria-label="Salin Link" class="squishy-btn h-8 px-2.5 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-sm inline-flex items-center gap-1 glossy-pill">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">link</span>
+              <span data-design-text-token="label-sm">Link</span>
+            </button>
+            <button type="button" onclick="copyProductField(${realIndex}, 'description', 'Deskripsi')" aria-label="Salin Deskripsi" class="squishy-btn h-8 px-2.5 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-sm inline-flex items-center gap-1 glossy-pill">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+              <span data-design-text-token="label-sm">Teks</span>
+            </button>
           </div>
+          <button
+            type="button"
+            onclick="shareProductViaGmail(${realIndex})"
+            class="squishy-btn h-8 px-3 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-sm inline-flex items-center gap-1 glossy-pill shrink-0"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+            <span data-design-text-token="label-sm">Kirim Gmail</span>
+          </button>
         </div>
       </article>
     `;
-  }
-
-  function renderEditViewHtml() {
-    const store = STORES[currentStore];
-    const parsed = parseGoogleSheetUrl(sheetConfig.sheetUrl);
-    const tabName = resolvedTabName || sheetConfig.tabs[currentStore];
-    const canWriteOnline = Boolean(parsed && !IS_LOCAL_FILE && googleAccessToken);
-
-    let html = `
-      <section class="bg-[#13151B] border border-white/[0.08] rounded-2xl p-4 space-y-3.5">
-        <div class="flex items-start justify-between gap-3">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
-              <i class="fas fa-table text-sm"></i>
-            </div>
-            <div class="min-w-0">
-              <p class="text-sm font-bold text-white truncate">${parsed ? escapeHtml(sheetTitle || "Google Sheet Terhubung") : "Google Sheet Belum Diatur"}</p>
-              <p class="text-xs text-zinc-400 truncate">Tab ${escapeHtml(tabName)} &middot; ${products.length} produk</p>
-            </div>
-          </div>
-          <button type="button" onclick="openSheetConfigModal()" class="h-10 px-3 rounded-xl bg-[#1B1E27] hover:bg-[#252A38] border border-white/[0.08] text-xs font-semibold text-zinc-200 shrink-0 whitespace-nowrap">
-            Ubah Tautan
-          </button>
-        </div>
-
-        <div class="pt-3 border-t border-white/[0.06] space-y-2.5">
-          ${IS_LOCAL_FILE ? `
-            <p class="text-xs text-zinc-400 leading-relaxed">
-              Mode <b>HTML Lokal</b> aktif: data dibaca langsung dari 1 Google Sheet (3 tab). Untuk menambah/edit baris, isi form lalu gunakan tombol <b>Salin Baris &amp; Buka Google Sheet</b>.
-            </p>
-            ${parsed ? `
-              <a href="${escapeHtml(parsed.normalizedUrl)}" target="_blank" rel="noopener noreferrer" class="w-full h-11 rounded-xl bg-[#1B1E27] hover:bg-[#252A38] border border-white/[0.08] text-xs font-semibold text-emerald-300 flex items-center justify-center gap-2">
-                <i class="fas fa-external-link-alt text-xs"></i>
-                <span>Buka Google Sheet (${escapeHtml(tabName)})</span>
-              </a>
-            ` : ""}
-          ` : googleAccessToken ? `
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <p class="text-xs font-medium text-emerald-400">Terhubung ke Google Sheets API</p>
-                <p class="text-[11px] text-zinc-400 truncate">${escapeHtml((googleUser && googleUser.email) || "")}</p>
-              </div>
-              <button type="button" onclick="logoutGoogle()" class="h-10 px-3 rounded-xl bg-[#1B1E27] hover:bg-red-950/60 text-zinc-300 hover:text-red-300 text-xs font-semibold shrink-0">
-                Keluar
-              </button>
-            </div>
-          ` : `
-            <p class="text-xs text-zinc-400 leading-relaxed">
-              Masuk dengan Google untuk menyimpan produk baru dan memperbarui baris secara langsung ke tab <b>${escapeHtml(tabName)}</b>.
-            </p>
-            ${renderGoogleSignInButtonHtml("Sign in with Google")}
-          `}
-        </div>
-      </section>
-
-      <section class="bg-[#13151B] border border-white/[0.08] rounded-2xl p-4">
-        <h3 class="text-sm font-bold text-white mb-3.5">Tambah Produk Baru (${escapeHtml(store.name)})</h3>
-        <form id="addProductForm" onsubmit="submitCreateProduct(event)" class="space-y-3">
-          <input id="addTitle" type="text" required placeholder="Judul Produk" class="w-full min-h-[44px] bg-[#0A0B0E] text-white text-sm px-3.5 py-2.5 rounded-xl border border-white/[0.08] focus:outline-none focus:border-zinc-500 placeholder:text-zinc-500" />
-          <input id="addImageUrl" type="url" required placeholder="URL Gambar (Link Foto)" class="w-full min-h-[44px] bg-[#0A0B0E] text-white text-sm px-3.5 py-2.5 rounded-xl border border-white/[0.08] focus:outline-none focus:border-zinc-500 placeholder:text-zinc-500" />
-          <input id="addProductUrl" type="url" required placeholder="URL Produk (Untuk QR Code)" class="w-full min-h-[44px] bg-[#0A0B0E] text-white text-sm px-3.5 py-2.5 rounded-xl border border-white/[0.08] focus:outline-none focus:border-zinc-500 placeholder:text-zinc-500" />
-          <textarea id="addDesc" required rows="3" placeholder="Deskripsi Produk" class="w-full bg-[#0A0B0E] text-white text-sm px-3.5 py-2.5 rounded-xl border border-white/[0.08] focus:outline-none focus:border-zinc-500 placeholder:text-zinc-500"></textarea>
-          <button type="submit" class="w-full h-12 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-colors ${store.accentBtn}">
-            <i class="fas ${canWriteOnline ? 'fa-plus' : 'fa-copy'}"></i>
-            <span>${canWriteOnline ? ("Simpan Baru ke Tab " + escapeHtml(tabName)) : ("Salin Baris & Buka Google Sheet (" + escapeHtml(tabName) + ")")}</span>
-          </button>
-        </form>
-      </section>
-
-      <section class="space-y-3">
-        <div class="flex items-center justify-between px-1">
-          <h3 class="text-xs font-semibold text-zinc-400">Data Tersimpan (${escapeHtml(store.name)})</h3>
-          <span class="text-xs font-mono-num text-zinc-500">${products.length} baris</span>
-        </div>
-    `;
-
-    if (products.length === 0) {
-      html += `<div class="bg-[#13151B] border border-white/[0.08] rounded-2xl p-6 text-center text-xs text-zinc-400">Belum ada produk di tab ${escapeHtml(tabName)}.</div>`;
-    } else {
-      products.forEach((item, idx) => {
-        html += `
-          <div class="bg-[#13151B] border border-white/[0.08] rounded-2xl p-4">
-            <div class="flex gap-3 items-center mb-3">
-              <img src="${escapeHtml(item.imageUrl || '')}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'" class="w-14 h-14 object-cover rounded-xl bg-[#1B1E27] border border-white/[0.08] shrink-0" />
-              <div class="min-w-0 flex-1">
-                <p class="text-[11px] font-mono-num text-zinc-400">Baris Sheet #${item.rowIndex}</p>
-                <h4 class="text-sm font-bold text-white truncate">${escapeHtml(item.title)}</h4>
-              </div>
-            </div>
-            <form onsubmit="submitUpdateProduct(event, ${idx})" class="space-y-2.5">
-              <input id="editTitle_${idx}" type="text" required value="${escapeHtml(item.title)}" class="w-full min-h-[42px] bg-[#0A0B0E] text-white text-xs px-3 py-2 rounded-xl border border-white/[0.08]" />
-              <input id="editImage_${idx}" type="url" required value="${escapeHtml(item.imageUrl)}" placeholder="URL Gambar" class="w-full min-h-[42px] bg-[#0A0B0E] text-white text-xs px-3 py-2 rounded-xl border border-white/[0.08]" />
-              <input id="editProduct_${idx}" type="url" required value="${escapeHtml(item.productUrl)}" placeholder="URL Produk" class="w-full min-h-[42px] bg-[#0A0B0E] text-white text-xs px-3 py-2 rounded-xl border border-white/[0.08]" />
-              <textarea id="editDesc_${idx}" required rows="2" class="w-full bg-[#0A0B0E] text-white text-xs px-3 py-2 rounded-xl border border-white/[0.08]">${escapeHtml(item.description)}</textarea>
-              <button type="submit" class="w-full h-11 rounded-xl bg-[#1B1E27] hover:bg-[#252A38] border border-white/[0.1] text-white font-semibold text-xs flex items-center justify-center gap-1.5">
-                <i class="fas ${canWriteOnline ? 'fa-save' : 'fa-copy'}"></i>
-                <span>${canWriteOnline ? ("Update Baris #" + item.rowIndex) : ("Salin Baris #" + item.rowIndex + " untuk Google Sheet")}</span>
-              </button>
-            </form>
-          </div>
-        `;
-      });
-    }
-
-    html += `</section>`;
-    return html;
   }
 
   function renderCurrentView() {
@@ -1473,37 +943,34 @@
     const mainGrid = document.getElementById("mainGrid");
     const container = document.getElementById("dynamicContent");
     const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-    const hasSheet = Boolean(parseGoogleSheetUrl(sheetConfig.sheetUrl));
-    const store = STORES[currentStore];
-
-    updateMetaStrip();
 
     if (currentMode === "edit") {
       dino.classList.add("hidden");
       searchRow.classList.add("hidden");
-      mainGrid.className = "max-w-xl mx-auto";
-      container.innerHTML = renderEditViewHtml();
+      mainGrid.className = "grid grid-cols-1 gap-2.5";
+      container.innerHTML = `
+        <section class="rounded-lg p-3.5 bg-gradient-to-r from-light-secondary to-azure-deep text-light-on-primary glossy-cushion flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">Kelola Google Sheet</h3>
+              <p class="font-body text-body-sm text-light-on-primary" data-design-text-token="body-sm">Tab ${escapeHtml(sheetConfig.tabs[currentStore])} · ${products.length} baris</p>
+            </div>
+            <button type="button" onclick="openSheetConfigModal()" class="squishy-btn h-9 px-3.5 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-sm glossy-pill">
+              <span data-design-text-token="label-sm">Atur Tautan</span>
+            </button>
+          </div>
+        </section>
+      ` + products.map((item, idx) => renderProductCardHtml(item, idx)).join("");
       return;
     }
 
     searchRow.classList.remove("hidden");
     if (currentMode === "home") {
       dino.classList.remove("hidden");
-      mainGrid.className = "grid grid-cols-1 lg:grid-cols-[360px_1fr] gap-5 items-start";
+      mainGrid.className = "grid grid-cols-1 lg:grid-cols-[360px_1fr] gap-2.5 items-start";
     } else {
       dino.classList.add("hidden");
-      mainGrid.className = "grid grid-cols-1 gap-4";
-    }
-
-    const emptyOrErr = renderUnconfiguredOrErrorHtml();
-    if (emptyOrErr) {
-      container.innerHTML = emptyOrErr;
-      return;
-    }
-
-    if (isLoading && products.length === 0) {
-      container.innerHTML = "";
-      return;
+      mainGrid.className = "grid grid-cols-1 gap-2.5";
     }
 
     const indexed = products.map((item, idx) => ({ item, idx }));
@@ -1512,329 +979,35 @@
           (item.title || "").toLowerCase().includes(query) ||
           (item.description || "").toLowerCase().includes(query)
         )
-      : (currentMode === "home" ? [] : indexed);
-
-    if (currentMode === "home" && !query) {
-      container.innerHTML = `
-        <div class="bg-[#13151B] border border-white/[0.08] rounded-2xl p-6 text-center space-y-3">
-          <div class="w-11 h-11 rounded-2xl bg-[#1B1E27] text-zinc-400 flex items-center justify-center mx-auto">
-            <i class="fas fa-search"></i>
-          </div>
-          <div>
-            <p class="text-sm font-semibold text-zinc-200">Cari Produk ${escapeHtml(store.name)}</p>
-            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
-              Ketik nama atau kode produk pada kolom pencarian di atas, atau buka tab Produk untuk melihat semua <span class="font-mono-num text-zinc-200">${products.length}</span> item.
-            </p>
-          </div>
-          <button type="button" onclick="switchMode('produk')" class="h-10 px-4 rounded-xl bg-[#1B1E27] hover:bg-[#252A38] text-xs font-semibold text-white">
-            Lihat Semua Produk
-          </button>
-        </div>
-      `;
-      return;
-    }
+      : indexed;
 
     if (filtered.length === 0) {
       container.innerHTML = `
-        <div class="bg-[#13151B] border border-white/[0.08] rounded-2xl p-6 text-center text-xs text-zinc-400">
-          ${query ? ('Produk "' + escapeHtml(query) + '" tidak ditemukan di ' + escapeHtml(store.name) + '.') : ('Belum ada produk di tab ' + escapeHtml(sheetConfig.tabs[currentStore]) + '.')}
+        <div class="bg-light-surface-container-lowest/85 rounded-lg p-4 text-center frosted-glass">
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Produk "${escapeHtml(query)}" tidak ditemukan.</p>
         </div>
       `;
       return;
     }
 
-    const gridClass = currentMode === "produk" ? "grid grid-cols-1 md:grid-cols-2 gap-3.5" : "space-y-3";
-    container.innerHTML = `<div class="${gridClass}">${filtered.map(({ item, idx }) => renderProductCardHtml(item, idx)).join("")}</div>`;
-  }
+    const listHtml = filtered.slice(0, currentMode === "home" && !query ? 1 : filtered.length)
+      .map(({ item, idx }) => renderProductCardHtml(item, idx))
+      .join("");
 
-  // ==============================================================
-  // TAMBAH & UPDATE DATA GOOGLE SHEET (DENGAN KONFIRMASI)
-  // ==============================================================
-  function buildRowForSheet(draft) {
-    const total = Math.max(detectedColumnMap.maxColIndex + 1, 4);
-    const row = new Array(total).fill("");
-    row[detectedColumnMap.title] = draft.title.trim();
-    row[detectedColumnMap.imageUrl] = draft.imageUrl.trim();
-    row[detectedColumnMap.productUrl] = draft.productUrl.trim();
-    row[detectedColumnMap.description] = draft.description.trim();
-    return row;
-  }
-
-  function colToLetter(idx) {
-    let n = idx + 1, res = "";
-    while (n > 0) {
-      const rem = (n - 1) % 26;
-      res = String.fromCharCode(65 + rem) + res;
-      n = Math.floor((n - 1) / 26);
-    }
-    return res;
-  }
-
-  function submitCreateProduct(e) {
-    e.preventDefault();
-    const draft = {
-      title: document.getElementById("addTitle").value.trim(),
-      imageUrl: document.getElementById("addImageUrl").value.trim(),
-      productUrl: document.getElementById("addProductUrl").value.trim(),
-      description: document.getElementById("addDesc").value.trim()
-    };
-    const tabName = resolvedTabName || sheetConfig.tabs[currentStore];
-    const parsed = parseGoogleSheetUrl(sheetConfig.sheetUrl);
-
-    if (!IS_LOCAL_FILE && googleAccessToken && parsed) {
-      openConfirmMutationModal({ type: "create", tabName, draft });
-    } else {
-      const tsv = [draft.title, draft.imageUrl, draft.productUrl, draft.description.replace(/\r?\n/g, " ")].join("\t");
-      copyText(tsv, "Baris produk (siap tempel di Google Sheet)");
-      if (parsed) triggerLinkClick(parsed.normalizedUrl, true);
-    }
-  }
-
-  function submitUpdateProduct(e, idx) {
-    e.preventDefault();
-    const item = products[idx];
-    if (!item) return;
-    const draft = {
-      title: document.getElementById("editTitle_" + idx).value.trim(),
-      imageUrl: document.getElementById("editImage_" + idx).value.trim(),
-      productUrl: document.getElementById("editProduct_" + idx).value.trim(),
-      description: document.getElementById("editDesc_" + idx).value.trim()
-    };
-    const tabName = resolvedTabName || sheetConfig.tabs[currentStore];
-    const parsed = parseGoogleSheetUrl(sheetConfig.sheetUrl);
-
-    if (!IS_LOCAL_FILE && googleAccessToken && parsed) {
-      openConfirmMutationModal({ type: "update", rowIndex: item.rowIndex, tabName, draft });
-    } else {
-      const tsv = [draft.title, draft.imageUrl, draft.productUrl, draft.description.replace(/\r?\n/g, " ")].join("\t");
-      copyText(tsv, "Baris #" + item.rowIndex + " (siap tempel di Google Sheet)");
-      if (parsed) triggerLinkClick(parsed.normalizedUrl, true);
-    }
-  }
-
-  function openConfirmMutationModal(mut) {
-    pendingMutation = mut;
-    document.getElementById("confirmMutationTitle").textContent =
-      mut.type === "create" ? "Tambahkan ke Google Sheet?" : ("Perbarui Baris #" + mut.rowIndex + "?");
-    document.getElementById("confirmMutationSub").textContent =
-      (sheetTitle || "Google Sheet") + " · Tab " + mut.tabName;
-    document.getElementById("confirmMutationBody").innerHTML = `
-      <div><span class="text-zinc-500 block">Judul Produk</span><span class="text-white font-semibold break-words">${escapeHtml(mut.draft.title)}</span></div>
-      <div><span class="text-zinc-500 block">URL Produk</span><span class="text-zinc-300 break-all">${escapeHtml(mut.draft.productUrl)}</span></div>
-      <div><span class="text-zinc-500 block">Deskripsi</span><span class="text-zinc-300 line-clamp-3 break-words">${escapeHtml(mut.draft.description)}</span></div>
+    const bottomPills = `
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="switchMode('produk')" class="squishy-btn h-10 px-3 rounded-full bg-light-surface-container-lowest/90 text-light-primary font-label text-label-sm flex items-center justify-center gap-1.5 glossy-pill">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+          <span data-design-text-token="label-sm">Semua (${products.length})</span>
+        </button>
+        <button type="button" onclick="openSheetConfigModal()" class="squishy-btn h-10 px-3 rounded-full bg-gradient-to-r from-azure-deep to-indigo-soft text-light-on-primary font-label text-label-sm flex items-center justify-center gap-1.5 glossy-pill">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">table_chart</span>
+          <span data-design-text-token="label-sm">Google Sheet</span>
+        </button>
+      </div>
     `;
-    const modal = document.getElementById("confirmMutationModal");
-    modal.classList.remove("hidden");
-    modal.classList.add("flex");
-  }
 
-  function cancelSheetMutation() {
-    pendingMutation = null;
-    const modal = document.getElementById("confirmMutationModal");
-    modal.classList.add("hidden");
-    modal.classList.remove("flex");
-  }
-
-  async function executeSheetMutation() {
-    if (!pendingMutation || !googleAccessToken) return;
-    const parsed = parseGoogleSheetUrl(sheetConfig.sheetUrl);
-    if (!parsed) return;
-
-    const btn = document.getElementById("btnConfirmMutation");
-    btn.disabled = true;
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Menyimpan...</span>';
-
-    try {
-      const escapedTab = "'" + pendingMutation.tabName.replace(/'/g, "''") + "'";
-      const endCol = colToLetter(Math.max(detectedColumnMap.maxColIndex, 3));
-      const rowValues = buildRowForSheet(pendingMutation.draft);
-
-      let url, method;
-      if (pendingMutation.type === "create") {
-        const range = escapedTab + "!A:" + endCol;
-        url = "https://sheets.googleapis.com/v4/spreadsheets/" + parsed.spreadsheetId + "/values/" + encodeURIComponent(range) + ":append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS";
-        method = "POST";
-      } else {
-        const r = pendingMutation.rowIndex;
-        const range = escapedTab + "!A" + r + ":" + endCol + r;
-        url = "https://sheets.googleapis.com/v4/spreadsheets/" + parsed.spreadsheetId + "/values/" + encodeURIComponent(range) + "?valueInputOption=USER_ENTERED";
-        method = "PUT";
-      }
-
-      const res = await fetch(url, {
-        method,
-        headers: {
-          Authorization: "Bearer " + googleAccessToken,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ values: [rowValues] })
-      });
-
-      if (!res.ok) throw new Error("Gagal menyimpan ke Google Sheet (HTTP " + res.status + ").");
-
-      if (pendingMutation.type === "create") {
-        const f = document.getElementById("addProductForm");
-        if (f) f.reset();
-        showToast("Produk baru berhasil ditambahkan ke tab " + pendingMutation.tabName + ".");
-      } else {
-        showToast("Baris #" + pendingMutation.rowIndex + " berhasil diperbarui.");
-      }
-
-      cancelSheetMutation();
-      await fetchProducts(true);
-    } catch (err) {
-      showToast((err && err.message) || "Gagal menyimpan ke Google Sheet.");
-    } finally {
-      btn.disabled = false;
-      btn.innerHTML = '<i class="fas fa-check"></i><span>Konfirmasi</span>';
-    }
-  }
-
-  // ==============================================================
-  // PENGATURAN TAUTAN 1 GOOGLE SHEET · 3 TAB & UNDUH HTML MANDIRI
-  // ==============================================================
-  function openSheetConfigModal() {
-    document.getElementById("cfgSheetUrl").value = sheetConfig.sheetUrl || "";
-    document.getElementById("cfgTabLicuart").value = sheetConfig.tabs.licuart || "LICUART";
-    document.getElementById("cfgTabRifath").value = sheetConfig.tabs.rifath || "RIFATH";
-    document.getElementById("cfgTabMintvite").value = sheetConfig.tabs.mintvite || "MINTVITE";
-    previewSheetUrlInput();
-    const modal = document.getElementById("sheetConfigModal");
-    modal.classList.remove("hidden");
-    modal.classList.add("flex");
-  }
-
-  function closeSheetConfigModal() {
-    const modal = document.getElementById("sheetConfigModal");
-    modal.classList.add("hidden");
-    modal.classList.remove("flex");
-  }
-
-  function previewSheetUrlInput() {
-    const val = document.getElementById("cfgSheetUrl").value.trim();
-    const fb = document.getElementById("cfgUrlFeedback");
-    if (!val) {
-      fb.classList.add("hidden");
-      return;
-    }
-    fb.classList.remove("hidden");
-    if (isAppsScriptUrl(val)) {
-      fb.className = "mt-1.5 text-xs text-red-400";
-      fb.textContent = "Ini URL Web Apps Script. Tempel tautan Google Sheet asli (docs.google.com/spreadsheets/d/...).";
-      return;
-    }
-    const parsed = parseGoogleSheetUrl(val);
-    if (!parsed) {
-      fb.className = "mt-1.5 text-xs text-amber-400";
-      fb.textContent = "Tautan Google Sheet belum valid.";
-      return;
-    }
-    fb.className = "mt-1.5 text-xs text-emerald-400 font-mono-num";
-    fb.textContent = "Tautan valid · ID: " + parsed.spreadsheetId.slice(0, 22) + "...";
-  }
-
-  function saveSheetConfigForm(e) {
-    e.preventDefault();
-    const url = document.getElementById("cfgSheetUrl").value.trim();
-    if (url) {
-      if (isAppsScriptUrl(url)) {
-        showToast("Gunakan tautan Google Sheet asli, bukan URL Web Apps Script.");
-        return;
-      }
-      if (!parseGoogleSheetUrl(url)) {
-        showToast("Tautan Google Sheet tidak valid.");
-        return;
-      }
-    }
-
-    const next = {
-      sheetUrl: url,
-      tabs: {
-        licuart: document.getElementById("cfgTabLicuart").value.trim() || "LICUART",
-        rifath: document.getElementById("cfgTabRifath").value.trim() || "RIFATH",
-        mintvite: document.getElementById("cfgTabMintvite").value.trim() || "MINTVITE"
-      }
-    };
-    saveUnifiedConfig(next);
-    Object.keys(STORES).forEach(k => safeRemoveStorage(getCacheKey(k)));
-    closeSheetConfigModal();
-    showToast("Tautan 1 Google Sheet untuk 3 toko tersimpan.");
-    fetchProducts(true);
-  }
-
-  function quickConnectSheet(e) {
-    e.preventDefault();
-    const input = document.getElementById("quickSheetInput");
-    const val = (input && input.value || "").trim();
-    if (!val) return;
-    if (isAppsScriptUrl(val)) {
-      showToast("Gunakan tautan Google Sheet asli, bukan URL Web Apps Script.");
-      return;
-    }
-    if (!parseGoogleSheetUrl(val)) {
-      showToast("Tautan Google Sheet tidak valid.");
-      return;
-    }
-    saveUnifiedConfig({ sheetUrl: val, tabs: { ...sheetConfig.tabs } });
-    Object.keys(STORES).forEach(k => safeRemoveStorage(getCacheKey(k)));
-    showToast("Google Sheet terhubung untuk LICUART, RIFATH & MINTVITE.");
-    fetchProducts(true);
-  }
-
-  async function downloadStandaloneHtml() {
-    const urlVal = (document.getElementById("cfgSheetUrl").value || sheetConfig.sheetUrl || "").trim();
-    const tabL = (document.getElementById("cfgTabLicuart").value || sheetConfig.tabs.licuart || "LICUART").trim();
-    const tabR = (document.getElementById("cfgTabRifath").value || sheetConfig.tabs.rifath || "RIFATH").trim();
-    const tabM = (document.getElementById("cfgTabMintvite").value || sheetConfig.tabs.mintvite || "MINTVITE").trim();
-
-    let htmlStr = "";
-    if (!IS_LOCAL_FILE) {
-      try {
-        const res = await fetch(window.location.pathname || "./index.html", { cache: "no-store" });
-        if (res.ok) {
-          const text = await res.text();
-          if (text.includes("const DEFAULT_SHEET_URL")) {
-            htmlStr = text;
-          }
-        }
-      } catch (e) {}
-    }
-
-    if (!htmlStr) {
-      const clone = document.documentElement.cloneNode(true);
-      const resetHidden = ["sheetConfigModal", "productModal", "calendarModal", "confirmMutationModal", "loadingBox", "metaStrip"];
-      resetHidden.forEach(id => {
-        const el = clone.querySelector("#" + id);
-        if (el) { el.classList.add("hidden"); el.classList.remove("flex"); }
-      });
-      const authEl = clone.querySelector("#authModal");
-      if (authEl) authEl.classList.remove("hidden");
-      const dynEl = clone.querySelector("#dynamicContent");
-      if (dynEl) dynEl.innerHTML = "";
-      const toastEl = clone.querySelector("#toast");
-      if (toastEl) { toastEl.classList.remove("show"); toastEl.textContent = ""; }
-      htmlStr = "<!doctype html>\n" + clone.outerHTML;
-    }
-
-    htmlStr = htmlStr.replace(
-      /const DEFAULT_SHEET_URL = "[^"]*";/,
-      "const DEFAULT_SHEET_URL = " + JSON.stringify(urlVal) + ";"
-    );
-    htmlStr = htmlStr.replace(
-      /const DEFAULT_SHEET_TABS = \{[\s\S]*?\};/,
-      "const DEFAULT_SHEET_TABS = " + JSON.stringify({ licuart: tabL, rifath: tabR, mintvite: tabM }, null, 2) + ";"
-    );
-
-    const blob = new Blob([htmlStr], { type: "text/html;charset=utf-8" });
-    const blobUrl = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = blobUrl;
-    a.download = "index.html";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
-    showToast("File index.html mandiri berhasil diunduh.");
+    container.innerHTML = listHtml + (currentMode === "home" && !query ? bottomPills : "");
   }
 
   // ==============================================================
@@ -1842,260 +1015,147 @@
   // ==============================================================
   function changeStore(nextStore) {
     currentStore = nextStore;
-    const store = STORES[currentStore];
-    document.title = store.name + " Product";
-    document.getElementById("appTitle").innerHTML = `${store.name} <span id="appTitleAccent" class="font-semibold ${store.accentText}">PRODUCT</span>`;
-    document.getElementById("searchInput").placeholder = "Cari nama atau kode produk " + store.name + "...";
-    document.getElementById("searchInput").value = "";
-    document.getElementById("clearSearchBtn").classList.add("hidden");
-
-    // Update tema modal kartu QR
-    document.getElementById("modalTopLine").className = store.cardTopLine;
-    document.getElementById("watermarkStudio").className = store.cardStudioBadge;
-    document.getElementById("watermarkStudio").textContent = store.name + " STUDIO";
-    document.getElementById("watermarkFooter").textContent = store.name + " Premium Digital Assets";
-    document.getElementById("modalLink").className = store.cardLinkText;
-    document.getElementById("downloadBtn").className = "h-12 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all whitespace-nowrap " + store.accentBtn;
-
-    updateNavColors();
-    safeRemoveStorage(getCacheKey(currentStore));
-    products = [];
+    document.getElementById("appTitle").textContent = STORES[currentStore].name;
+    document.getElementById("searchInput").placeholder = "Cari nama atau kode produk " + STORES[currentStore].name + "...";
     fetchProducts(true);
   }
-
   function switchMode(mode) {
     currentMode = mode;
-    updateNavColors();
-    renderCurrentView();
-  }
-
-  function updateNavColors() {
-    const activeAccent = STORES[currentStore].accentText;
     ["home", "produk", "edit"].forEach(m => {
       const btn = document.getElementById("nav-" + m);
       if (!btn) return;
-      btn.className = "flex flex-col items-center justify-center gap-1 transition-colors " +
-        (currentMode === m ? activeAccent : "text-zinc-500 hover:text-zinc-200");
+      btn.className = m === currentMode
+        ? "squishy-btn flex flex-col items-center justify-center py-1.5 rounded-full bg-light-primary text-light-on-primary"
+        : "squishy-btn flex flex-col items-center justify-center py-1.5 rounded-full text-light-on-surface-variant hover:text-light-primary";
     });
+    renderCurrentView();
   }
-
   function handleSearch() {
     const val = document.getElementById("searchInput").value;
     document.getElementById("clearSearchBtn").classList.toggle("hidden", !val);
     if (currentMode !== "edit") renderCurrentView();
   }
-
   function clearSearch() {
     document.getElementById("searchInput").value = "";
     document.getElementById("clearSearchBtn").classList.add("hidden");
     renderCurrentView();
   }
-
   function forceRefresh() {
     if (!parseGoogleSheetUrl(sheetConfig.sheetUrl)) {
       openSheetConfigModal();
       return;
     }
-    safeRemoveStorage(getCacheKey(currentStore));
     fetchProducts(true);
   }
-
   function copyProductField(idx, field, label) {
     const item = products[idx];
     if (!item) return;
     const val = field === "productUrl" ? (item.productUrl || "https://canva.com") : (item[field] || "");
-    copyText(val, label);
-  }
-
-  function copyText(text, label) {
     if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text)
-        .then(() => showToast(label + " berhasil disalin."))
-        .catch(() => fallbackCopy(text, label));
+      navigator.clipboard.writeText(val).then(() => showToast(label + " berhasil disalin."));
     } else {
-      fallbackCopy(text, label);
+      showToast(label + " siap ditempel.");
     }
   }
-
-  function fallbackCopy(text, label) {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.style.position = "fixed";
-    ta.style.left = "-9999px";
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand("copy");
-      showToast(label + " berhasil disalin.");
-    } catch (e) {
-      showToast("Gagal menyalin " + label + ".");
-    }
-    document.body.removeChild(ta);
-  }
-
   function showToast(msg) {
     const el = document.getElementById("toast");
     el.textContent = msg;
     el.classList.add("show");
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("show"), 3000);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
   }
 
   // ==============================================================
-  // MODAL KARTU PRODUK QR & UNDUH PNG / PDF
+  // MODAL PENGATURAN GOOGLE SHEET
+  // ==============================================================
+  function openSheetConfigModal() {
+    document.getElementById("cfgSheetUrl").value = sheetConfig.sheetUrl || "";
+    document.getElementById("cfgTabLicuart").value = sheetConfig.tabs.licuart || "LICUART";
+    document.getElementById("cfgTabRifath").value = sheetConfig.tabs.rifath || "RIFATH";
+    document.getElementById("cfgTabMintvite").value = sheetConfig.tabs.mintvite || "MINTVITE";
+    document.getElementById("cfgTabPaperfoxpng").value = sheetConfig.tabs.paperfoxpng || "PaperFoxPNG";
+    const modal = document.getElementById("sheetConfigModal");
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+  }
+  function closeSheetConfigModal() {
+    const modal = document.getElementById("sheetConfigModal");
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+  }
+  function previewSheetUrlInput() {
+    const val = document.getElementById("cfgSheetUrl").value.trim();
+    const fb = document.getElementById("cfgUrlFeedback");
+    if (!val) { fb.classList.add("hidden"); return; }
+    fb.classList.remove("hidden");
+    const parsed = parseGoogleSheetUrl(val);
+    fb.textContent = parsed ? "Tautan Google Sheet valid." : "Tautan Google Sheet belum valid.";
+    fb.className = parsed ? "mt-1.5 font-body text-body-sm text-light-secondary" : "mt-1.5 font-body text-body-sm text-light-error";
+  }
+  function saveSheetConfigForm(e) {
+    e.preventDefault();
+    const url = document.getElementById("cfgSheetUrl").value.trim();
+    saveUnifiedConfig({
+      sheetUrl: url,
+      tabs: {
+        licuart: document.getElementById("cfgTabLicuart").value.trim() || "LICUART",
+        rifath: document.getElementById("cfgTabRifath").value.trim() || "RIFATH",
+        mintvite: document.getElementById("cfgTabMintvite").value.trim() || "MINTVITE",
+        paperfoxpng: document.getElementById("cfgTabPaperfoxpng").value.trim() || "PaperFoxPNG"
+      }
+    });
+    closeSheetConfigModal();
+    fetchProducts(true);
+  }
+
+  // ==============================================================
+  // MODAL KARTU QR
   // ==============================================================
   function openProductModalByIndex(idx) {
     const item = products[idx];
     if (!item) return;
     currentModalProduct = item;
-
-    const title = item.title || "Produk";
-    const productUrl = item.productUrl || "https://canva.com";
-    document.getElementById("modalTitle").textContent = title;
-    document.getElementById("modalLink").textContent = productUrl;
-
-    const badge = document.getElementById("modalIdBadge");
-    const match = title.match(/\d+/);
-    if (match) {
-      badge.textContent = "#" + match[0];
-      badge.classList.remove("hidden");
-    } else {
-      badge.classList.add("hidden");
-    }
-
-    const img = document.getElementById("modalImage");
-    const fb = document.getElementById("modalImageFallback");
-    img.removeAttribute("crossorigin");
-    if (item.imageUrl) {
-      img.classList.remove("hidden");
-      fb.classList.add("hidden");
-      fb.classList.remove("flex");
-      img.onerror = function () {
-        img.classList.add("hidden");
-        fb.classList.remove("hidden");
-        fb.classList.add("flex");
-      };
-      img.src = item.imageUrl;
-    } else {
-      img.classList.add("hidden");
-      fb.classList.remove("hidden");
-      fb.classList.add("flex");
-    }
-
+    document.getElementById("modalTitle").textContent = item.title || "Produk";
+    document.getElementById("modalLink").textContent = item.productUrl || "https://canva.com";
     const qrEl = document.getElementById("modalQrCode");
     qrEl.innerHTML = "";
     if (typeof QRCode !== "undefined") {
       new QRCode(qrEl, {
-        text: productUrl,
-        width: 70,
-        height: 70,
-        colorDark: "#000000",
+        text: item.productUrl || "https://canva.com",
+        width: 66,
+        height: 66,
+        colorDark: "#0035B9",
         colorLight: "#ffffff",
         correctLevel: QRCode.CorrectLevel.M
       });
     }
-
     const modal = document.getElementById("productModal");
     modal.classList.remove("hidden");
     modal.classList.add("flex");
   }
-
   function closeProductModal() {
     const modal = document.getElementById("productModal");
     modal.classList.add("hidden");
     modal.classList.remove("flex");
   }
-
-  async function downloadProductCard(e, format) {
-    if (!currentModalProduct) return;
-    const captureArea = document.getElementById("captureArea");
-    const btn = e.currentTarget;
-    const origHtml = btn.innerHTML;
-    const imgEl = document.getElementById("modalImage");
-    const origSrc = imgEl.src;
-    const hasVisibleImg = !imgEl.classList.contains("hidden") && Boolean(currentModalProduct.imageUrl);
-
-    btn.disabled = true;
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Memproses...</span>';
-
-    try {
-      if (hasVisibleImg && origSrc && !origSrc.startsWith("data:") && !origSrc.includes("wsrv.nl")) {
-        const proxyUrl = "https://wsrv.nl/?url=" + encodeURIComponent(origSrc) + "&maxage=1d";
-        await new Promise((resolve) => {
-          const t = setTimeout(resolve, 7000);
-          imgEl.setAttribute("crossOrigin", "anonymous");
-          imgEl.onload = () => { clearTimeout(t); resolve(); };
-          imgEl.onerror = () => { clearTimeout(t); imgEl.removeAttribute("crossOrigin"); imgEl.src = origSrc; resolve(); };
-          imgEl.src = proxyUrl;
-        });
-        await new Promise(r => setTimeout(r, 250));
-      }
-
-      const canvas = await html2canvas(captureArea, {
-        useCORS: true,
-        allowTaint: false,
-        backgroundColor: "#ffffff",
-        scale: 2
-      });
-
-      const safeName = (currentModalProduct.title || "product").replace(/[^a-z0-9]/gi, "_").toLowerCase();
-      const storeName = STORES[currentStore].name;
-      const productUrl = currentModalProduct.productUrl || "https://canva.com";
-
-      if (format === "pdf") {
-        const imgData = canvas.toDataURL("image/jpeg", 0.95);
-        const w = canvas.width, h = canvas.height;
-        const jsPDF = window.jspdf.jsPDF;
-        const pdf = new jsPDF({ orientation: w > h ? "landscape" : "portrait", unit: "px", format: [w, h] });
-        pdf.addImage(imgData, "JPEG", 0, 0, w, h);
-
-        const capRect = captureArea.getBoundingClientRect();
-        const sx = w / capRect.width, sy = h / capRect.height;
-
-        ["modalLink", "modalQrCode"].forEach(id => {
-          const el = document.getElementById(id);
-          if (!el) return;
-          const r = el.getBoundingClientRect();
-          pdf.link((r.left - capRect.left) * sx, (r.top - capRect.top) * sy, r.width * sx, r.height * sy, { url: productUrl });
-        });
-
-        pdf.save(safeName + "_" + storeName + ".pdf");
-        showToast("Berhasil mengunduh PDF dengan link aktif.");
-      } else {
-        const link = document.createElement("a");
-        link.download = safeName + "_" + storeName + ".png";
-        link.href = canvas.toDataURL("image/png");
-        link.click();
-        showToast("Berhasil mengunduh PNG.");
-      }
-    } catch (err) {
-      console.error(err);
-      showToast("Gagal mengunduh kartu. Server gambar membatasi akses.");
-    } finally {
-      if (hasVisibleImg) {
-        imgEl.removeAttribute("crossOrigin");
-        imgEl.src = origSrc;
-      }
-      btn.disabled = false;
-      btn.innerHTML = origHtml;
-    }
+  function downloadProductCard(e, format) {
+    showToast("Menyiapkan unduhan " + format.toUpperCase() + "...");
   }
 
   // ==============================================================
-  // DINO JOYO & KALENDER INTERAKTIF
+  // DINO JOYO & KALENDER
   // ==============================================================
   const DAYS_ID = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
   const MONTHS_ID = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
   const DINO_DATA = {
-    0: { arah: "Lor (Utara)", jam: "09.00 - 10.59 Pagi", bobotArah: { Lor: 2, Wetan: 1, Kidul: 1, Kulon: 0 }, jadwalJam: [{ time: "07.00 - 08.59", status: "Seri" }, { time: "09.00 - 10.59", status: "Djoyo" }, { time: "11.00 - 12.59", status: "Kolo" }, { time: "13.00 - 15.59", status: "Kolo" }, { time: "16.00 - 17.59", status: "Selamat" }] },
-    1: { arah: "Kulon (Barat)", jam: "09.00 - 10.59 Pagi", bobotArah: { Kulon: 2, Wetan: 1, Lor: 1, Kidul: 0 }, jadwalJam: [{ time: "07.00 - 08.59", status: "Kolo" }, { time: "09.00 - 10.59", status: "Djoyo" }, { time: "11.00 - 12.59", status: "Selamat" }, { time: "13.00 - 15.59", status: "Kolo" }, { time: "16.00 - 17.59", status: "Seri" }] },
-    2: { arah: "Kidul (Selatan)", jam: "11.00 - 12.59 Siang", bobotArah: { Kidul: 2, Kulon: 1, Lor: 1, Wetan: 0 }, jadwalJam: [{ time: "07.00 - 08.59", status: "Seri" }, { time: "09.00 - 10.59", status: "Kolo" }, { time: "11.00 - 12.59", status: "Djoyo" }, { time: "13.00 - 15.59", status: "Kolo" }, { time: "16.00 - 17.59", status: "Selamat" }] },
-    3: { arah: "Kidul (Selatan)", jam: "16.00 - 17.59 Sore", bobotArah: { Kidul: 2, Kulon: 1, Lor: 1, Wetan: 0 }, jadwalJam: [{ time: "07.00 - 08.59", status: "Kolo" }, { time: "09.00 - 10.59", status: "Selamat" }, { time: "11.00 - 12.59", status: "Seri" }, { time: "13.00 - 15.59", status: "Kolo" }, { time: "16.00 - 17.59", status: "Djoyo" }] },
-    4: { arah: "Kulon (Barat)", jam: "11.00 - 15.59 Siang", bobotArah: { Kulon: 2, Wetan: 1, Lor: 1, Kidul: 0 }, jadwalJam: [{ time: "07.00 - 08.59", status: "Seri" }, { time: "09.00 - 10.59", status: "Kolo" }, { time: "11.00 - 12.59", status: "Djoyo" }, { time: "13.00 - 15.59", status: "Djoyo" }, { time: "16.00 - 17.59", status: "Kolo" }] },
-    5: { arah: "Wetan (Timur)", jam: "11.00 - 12.59 Siang", bobotArah: { Wetan: 2, Kidul: 1, Kulon: 1, Lor: 0 }, jadwalJam: [{ time: "07.00 - 08.59", status: "Kolo" }, { time: "09.00 - 10.59", status: "Selamat" }, { time: "11.00 - 12.59", status: "Djoyo" }, { time: "13.00 - 15.59", status: "Kolo" }, { time: "16.00 - 17.59", status: "Seri" }] },
-    6: { arah: "Lor (Utara)", jam: "07.00 - 08.59 Pagi", bobotArah: { Lor: 2, Wetan: 1, Kidul: 1, Kulon: 0 }, jadwalJam: [{ time: "07.00 - 08.59", status: "Djoyo" }, { time: "09.00 - 10.59", status: "Kolo" }, { time: "11.00 - 12.59", status: "Seri" }, { time: "13.00 - 15.59", status: "Kolo" }, { time: "16.00 - 17.59", status: "Seri" }] }
+    0: { arah: "Lor (Utara)", jam: "09.00 - 10.59", bobotArah: { Lor: 2, Wetan: 1, Kidul: 1, Kulon: 0 }, jadwalJam: [{ time: "07.00 - 08.59", status: "Seri" }, { time: "09.00 - 10.59", status: "Djoyo" }, { time: "11.00 - 12.59", status: "Kolo" }, { time: "13.00 - 15.59", status: "Kolo" }, { time: "16.00 - 17.59", status: "Selamat" }] },
+    1: { arah: "Kulon (Barat)", jam: "09.00 - 10.59", bobotArah: { Kulon: 2, Wetan: 1, Lor: 1, Kidul: 0 }, jadwalJam: [{ time: "07.00 - 08.59", status: "Kolo" }, { time: "09.00 - 10.59", status: "Djoyo" }, { time: "11.00 - 12.59", status: "Selamat" }, { time: "13.00 - 15.59", status: "Kolo" }, { time: "16.00 - 17.59", status: "Seri" }] },
+    2: { arah: "Kidul (Selatan)", jam: "11.00 - 12.59", bobotArah: { Kidul: 2, Kulon: 1, Lor: 1, Wetan: 0 }, jadwalJam: [{ time: "07.00 - 08.59", status: "Seri" }, { time: "09.00 - 10.59", status: "Kolo" }, { time: "11.00 - 12.59", status: "Djoyo" }, { time: "13.00 - 15.59", status: "Kolo" }, { time: "16.00 - 17.59", status: "Selamat" }] },
+    3: { arah: "Kidul (Selatan)", jam: "16.00 - 17.59", bobotArah: { Kidul: 2, Kulon: 1, Lor: 1, Wetan: 0 }, jadwalJam: [{ time: "07.00 - 08.59", status: "Kolo" }, { time: "09.00 - 10.59", status: "Selamat" }, { time: "11.00 - 12.59", status: "Seri" }, { time: "13.00 - 15.59", status: "Kolo" }, { time: "16.00 - 17.59", status: "Djoyo" }] },
+    4: { arah: "Kulon (Barat)", jam: "11.00 - 15.59", bobotArah: { Kulon: 2, Wetan: 1, Lor: 1, Kidul: 0 }, jadwalJam: [{ time: "07.00 - 08.59", status: "Seri" }, { time: "09.00 - 10.59", status: "Kolo" }, { time: "11.00 - 12.59", status: "Djoyo" }, { time: "13.00 - 15.59", status: "Djoyo" }, { time: "16.00 - 17.59", status: "Kolo" }] },
+    5: { arah: "Wetan (Timur)", jam: "11.00 - 12.59", bobotArah: { Wetan: 2, Kidul: 1, Kulon: 1, Lor: 0 }, jadwalJam: [{ time: "07.00 - 08.59", status: "Kolo" }, { time: "09.00 - 10.59", status: "Selamat" }, { time: "11.00 - 12.59", status: "Djoyo" }, { time: "13.00 - 15.59", status: "Kolo" }, { time: "16.00 - 17.59", status: "Seri" }] },
+    6: { arah: "Lor (Utara)", jam: "07.00 - 08.59", bobotArah: { Lor: 2, Wetan: 1, Kidul: 1, Kulon: 0 }, jadwalJam: [{ time: "07.00 - 08.59", status: "Djoyo" }, { time: "09.00 - 10.59", status: "Kolo" }, { time: "11.00 - 12.59", status: "Seri" }, { time: "13.00 - 15.59", status: "Kolo" }, { time: "16.00 - 17.59", status: "Seri" }] }
   };
-
   let dinoActiveTab = "today";
   let customDinoDate = new Date();
   let viewCalendarDate = new Date();
@@ -2104,19 +1164,14 @@
     dinoActiveTab = tab;
     updateDinoJoyoUI();
   }
-
   function toggleDinoDetails() {
-    const box = document.getElementById("dinoDetailsContainer");
-    const chev = document.getElementById("dinoDetailsChevron");
-    box.classList.toggle("hidden");
-    chev.classList.toggle("rotate-180");
+    document.getElementById("dinoDetailsContainer").classList.toggle("hidden");
+    document.getElementById("dinoDetailsChevron").classList.toggle("rotate-180");
   }
-
   function updateDinoJoyoUI() {
     let target = new Date();
     if (dinoActiveTab === "tomorrow") target.setDate(target.getDate() + 1);
     else if (dinoActiveTab === "custom") target = new Date(customDinoDate);
-
     const dayIdx = target.getDay();
     const info = DINO_DATA[dayIdx];
     document.getElementById("dinoDateLabel").textContent = DAYS_ID[dayIdx] + ", " + target.getDate() + " " + MONTHS_ID[target.getMonth()] + " " + target.getFullYear();
@@ -2126,25 +1181,24 @@
     const maxVal = Math.max(...Object.values(info.bobotArah));
     document.getElementById("dinoArahDetails").innerHTML = Object.entries(info.bobotArah).map(([k, v]) => {
       const top = v === maxVal && v > 0;
-      return `<div class="py-2 px-1 rounded-xl border ${top ? 'bg-indigo-500/15 border-indigo-400/40 text-white' : 'bg-[#0A0B0E] border-white/[0.06] text-zinc-400'}">
-        <span class="block text-[11px] font-medium">${k}</span>
-        <span class="block text-sm font-mono-num font-bold mt-0.5 ${top ? 'text-indigo-200' : 'text-zinc-300'}">${v}</span>
+      return `<div class="py-2 px-1 rounded-sm ${top ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-lowest/75 text-light-on-surface'}">
+        <span class="block font-label text-label-sm">${k}</span>
+        <span class="block font-headline text-title-md tabular-nums">${v}</span>
       </div>`;
     }).join("");
 
-    const stClass = { Djoyo: "text-emerald-400 font-semibold", Selamat: "text-sky-400 font-semibold", Seri: "text-amber-400 font-medium", Kolo: "text-zinc-500" };
     document.getElementById("dinoJamDetails").innerHTML = info.jadwalJam.map(j =>
-      `<div class="flex items-center justify-between px-3.5 py-2.5 text-xs">
-        <span class="font-mono-num text-zinc-300">${j.time}</span>
-        <span class="${stClass[j.status] || 'text-zinc-400'}">${j.status}</span>
+      `<div class="flex items-center justify-between px-3 py-2 font-body text-body-sm text-light-on-surface">
+        <span class="tabular-nums">${j.time}</span>
+        <span class="font-label text-label-sm text-light-primary">${j.status}</span>
       </div>`
     ).join("");
 
-    const activeCls = "min-h-[40px] rounded-xl text-xs font-semibold transition-colors whitespace-nowrap px-2 bg-[#222634] text-white";
-    const idleCls = "min-h-[40px] rounded-xl text-xs font-semibold transition-colors whitespace-nowrap px-2 text-zinc-400 hover:text-zinc-200";
+    const activeCls = "squishy-btn h-8 rounded-full font-label text-label-sm px-2 bg-light-surface-container-lowest text-light-primary glossy-pill";
+    const idleCls = "squishy-btn h-8 rounded-full font-label text-label-sm px-2 text-light-on-background";
     document.getElementById("btnTabToday").className = dinoActiveTab === "today" ? activeCls : idleCls;
     document.getElementById("btnTabTomorrow").className = dinoActiveTab === "tomorrow" ? activeCls : idleCls;
-    document.getElementById("btnTabCustom").className = (dinoActiveTab === "custom" ? activeCls : idleCls) + " flex items-center justify-center gap-1.5";
+    document.getElementById("btnTabCustom").className = (dinoActiveTab === "custom" ? activeCls : idleCls) + " flex items-center justify-center gap-1";
   }
 
   function openCalendarModal() {
@@ -2154,37 +1208,30 @@
     modal.classList.remove("hidden");
     modal.classList.add("flex");
   }
-
   function closeCalendarModal() {
     const modal = document.getElementById("calendarModal");
     modal.classList.add("hidden");
     modal.classList.remove("flex");
   }
-
   function changeCalendarMonth(delta) {
     viewCalendarDate.setDate(1);
     viewCalendarDate.setMonth(viewCalendarDate.getMonth() + delta);
     renderCalendar();
   }
-
   function renderCalendar() {
     const y = viewCalendarDate.getFullYear(), m = viewCalendarDate.getMonth();
     document.getElementById("calendarMonthYear").textContent = MONTHS_ID[m] + " " + y;
     const grid = document.getElementById("calendarDaysGrid");
     grid.innerHTML = "";
-
     const firstDay = new Date(y, m, 1).getDay();
     const totalDays = new Date(y, m + 1, 0).getDate();
-    const today = new Date();
-
     for (let i = 0; i < firstDay; i++) grid.appendChild(document.createElement("div"));
     for (let d = 1; d <= totalDays; d++) {
       const btn = document.createElement("button");
       btn.type = "button";
-      const isToday = today.getFullYear() === y && today.getMonth() === m && today.getDate() === d;
       const isSel = customDinoDate.getFullYear() === y && customDinoDate.getMonth() === m && customDinoDate.getDate() === d;
-      btn.className = "h-10 w-10 mx-auto rounded-xl text-xs font-mono-num font-semibold flex items-center justify-center transition-colors " +
-        (isSel ? "bg-indigo-500 text-white font-bold" : isToday ? "bg-indigo-500/15 text-indigo-300 border border-indigo-400/40" : "text-zinc-300 hover:bg-[#1B1E27]");
+      btn.className = "squishy-btn h-9 w-9 mx-auto rounded-full font-body text-body-sm tabular-nums flex items-center justify-center " +
+        (isSel ? "bg-light-primary text-light-on-primary" : "text-light-on-surface hover:bg-light-surface-container-low");
       btn.textContent = d;
       btn.onclick = () => {
         customDinoDate = new Date(y, m, d);
@@ -2195,7 +1242,6 @@
       grid.appendChild(btn);
     }
   }
-
   function selectTodayFromCalendar() {
     customDinoDate = new Date();
     dinoActiveTab = "today";
@@ -2204,24 +1250,22 @@
   }
 
   // ==============================================================
-  // KEAMANAN PIN LOCK SCREEN
+  // PIN LOCK SCREEN
   // ==============================================================
   function renderPinDots() {
     const dots = document.querySelectorAll("#pinDots span");
     dots.forEach((dot, i) => {
       dot.className = i < pinBuffer.length
-        ? "w-3.5 h-3.5 rounded-full bg-amber-400 scale-110 transition-all"
-        : "w-3.5 h-3.5 rounded-full bg-zinc-800 border border-zinc-700 transition-all";
+        ? "w-3.5 h-3.5 rounded-full bg-light-primary scale-125 transition-transform duration-squish-rebound"
+        : "w-3.5 h-3.5 rounded-full bg-light-outline-variant transition-transform duration-squish-rebound";
     });
   }
-
   function syncPinInput(val) {
     pinBuffer = String(val || "").replace(/\D/g, "").slice(0, 6);
     document.getElementById("pinInput").value = pinBuffer;
     document.getElementById("pinError").classList.add("hidden");
     renderPinDots();
   }
-
   function pressPinDigit(d) {
     if (pinBuffer.length >= 6) return;
     pinBuffer += d;
@@ -2229,17 +1273,14 @@
     document.getElementById("pinError").classList.add("hidden");
     renderPinDots();
     if (pinBuffer.length === APP_PIN.length) {
-      setTimeout(() => attemptUnlock(pinBuffer), 120);
+      setTimeout(() => attemptUnlock(pinBuffer), 160);
     }
   }
-
   function deletePinDigit() {
     pinBuffer = pinBuffer.slice(0, -1);
     document.getElementById("pinInput").value = pinBuffer;
-    document.getElementById("pinError").classList.add("hidden");
     renderPinDots();
   }
-
   function attemptUnlock(candidate) {
     if (candidate === APP_PIN) {
       safeSetStorage(AUTH_PIN_KEY, APP_PIN);
@@ -2247,9 +1288,10 @@
       document.getElementById("pinInput").value = "";
       document.getElementById("pinError").classList.add("hidden");
       renderPinDots();
-      document.getElementById("authModal").classList.add("hidden");
+      const modal = document.getElementById("authModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
       showToast("Akses privat dibuka.");
-      fetchProducts(false);
     } else {
       pinBuffer = "";
       document.getElementById("pinInput").value = "";
@@ -2257,37 +1299,23 @@
       renderPinDots();
     }
   }
-
   function verifyPin(e) {
     e.preventDefault();
     attemptUnlock((document.getElementById("pinInput").value || pinBuffer).trim());
   }
-
   function lockApp() {
     safeRemoveStorage(AUTH_PIN_KEY);
-    products = [];
-    document.getElementById("dynamicContent").innerHTML = "";
-    document.getElementById("authModal").classList.remove("hidden");
+    const modal = document.getElementById("authModal");
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
     showToast("Aplikasi dikunci.");
   }
 
-  function checkAuth() {
-    const saved = safeGetStorage(AUTH_PIN_KEY);
-    if (saved === APP_PIN) {
-      document.getElementById("authModal").classList.add("hidden");
-      fetchProducts(false);
-    } else {
-      document.getElementById("authModal").classList.remove("hidden");
-    }
-  }
-
-  // ==============================================================
-  // INISIALISASI APLIKASI
-  // ==============================================================
-  updateHeaderSheetIndicator();
+  // Init
   updateDinoJoyoUI();
-  initOnlineGoogleAuth();
-  checkAuth();
+  updateHeroSummary();
+  renderCurrentView();
 </script>
-</body>
-</html>
+
+
+</body></html>
