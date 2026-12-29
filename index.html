@@ -597,10 +597,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Info Header Email Simulasi -->
         <div class="px-5 py-3 border-b border-light-outline-variant/40 font-body text-body-sm space-y-1">
           <div class="flex items-center gap-2">
-            <span class="text-light-on-surface-variant font-medium w-14 shrink-0">Dari:</span>
-            <span id="previewFrom" class="text-light-on-surface font-medium truncate">Default Akun Google</span>
-          </div>
-          <div class="flex items-center gap-2">
             <span class="text-light-on-surface-variant font-medium w-14 shrink-0">Kepada:</span>
             <span id="previewTo" class="text-light-on-surface font-medium truncate">pelanggan@gmail.com</span>
           </div>
@@ -613,7 +609,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Frame Preview -->
         <div class="ui-surface-subtle p-4 flex justify-center items-start min-h-[620px] overflow-auto rounded-none">
           <div id="previewFrameWrapper" class="w-full bg-light-surface-container-lowest rounded-DEFAULT shadow-md overflow-hidden border border-light-outline-variant">
-            <iframe id="previewFrame" title="Live Preview Email" class="w-full h-[700px] border-0 block"></iframe>
+            <iframe id="previewFrame" title="Live Preview Email" class="w-full h-[640px] border-0 block"></iframe>
           </div>
         </div>
       </section>
@@ -830,29 +826,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </div>
 
-        <!-- 6. INPUT EMAIL PENGIRIM -->
-        <div class="pt-4 border-t border-light-outline-variant/50">
-          <label for="settingSenderEmail" class="block font-label text-label-sm text-light-on-surface uppercase tracking-wider mb-1">
-            6. Email Pengirim (Terdaftar)
-          </label>
-          <p class="font-body text-body-sm text-light-on-surface-variant mb-2">
-            Masukkan dan simpan alamat email yang didaftarkan sebagai pengirim (alias Gmail / Reply-To).
-          </p>
-          <div class="flex items-center gap-2">
-            <input type="email" id="settingSenderEmail" placeholder="contoh: toko@domainanda.com" class="ui-input flex-1 min-w-0 px-3 py-2 font-mono text-mono-sm text-light-on-surface rounded-DEFAULT focus:outline-none focus:ring-2 focus:ring-light-primary/30">
-            <button type="button" id="btnSaveSenderEmail" class="ui-btn-primary px-3.5 py-2 font-label text-label-sm rounded-DEFAULT inline-flex items-center gap-1.5 shrink-0 disabled:opacity-50">
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
-              <span id="saveSenderEmailText">Simpan</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 7. KODE GOOGLE APPS SCRIPT SIAP SALIN -->
+        <!-- 6. KODE GOOGLE APPS SCRIPT SIAP SALIN -->
         <div class="pt-4 border-t border-light-outline-variant/50">
           <div class="flex items-center justify-between gap-2 mb-2">
             <div>
               <label for="appsScriptCodeBox" class="block font-label text-label-sm text-light-on-surface uppercase tracking-wider">
-                7. Kode Apps Script (Code.gs) Siap Salin
+                6. Kode Apps Script (Code.gs) Siap Salin
               </label>
               <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5">
                 Tempel ke Google Sheets → Ekstensi → Apps Script (file <code class="font-mono text-light-on-surface">Code.gs</code>).
@@ -980,7 +959,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         Template_Model: 'classic',
         QR_Default_Link: '',
         Web_App_URL: '',
-        Sender_Email: '',
         Auth_Username: 'cumicunmi'
       };
       let selectedProduct = null;
@@ -1040,7 +1018,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const btnPreviewMobile = document.getElementById('btnPreviewMobile');
       const previewFrameWrapper = document.getElementById('previewFrameWrapper');
       const previewFrame = document.getElementById('previewFrame');
-      const previewFrom = document.getElementById('previewFrom');
       const previewTo = document.getElementById('previewTo');
       const previewSubject = document.getElementById('previewSubject');
 
@@ -1064,9 +1041,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const settingWebAppUrl = document.getElementById('settingWebAppUrl');
       const btnSaveWebAppUrl = document.getElementById('btnSaveWebAppUrl');
       const saveWebAppUrlText = document.getElementById('saveWebAppUrlText');
-      const settingSenderEmail = document.getElementById('settingSenderEmail');
-      const btnSaveSenderEmail = document.getElementById('btnSaveSenderEmail');
-      const saveSenderEmailText = document.getElementById('saveSenderEmailText');
       const appsScriptCodeBox = document.getElementById('appsScriptCodeBox');
       const btnCopyAppsScript = document.getElementById('btnCopyAppsScript');
       const copyAppsScriptText = document.getElementById('copyAppsScriptText');
@@ -1075,9 +1049,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       const APPS_SCRIPT_TEMPLATE = [
         '/**',
+        ' * ============================================================================',
         ' * KONFIGURASI GOOGLE SHEETS & KEAMANAN (Code.gs)',
+        ' * ============================================================================',
         ' */',
-        "var SPREADSHEET_ID = '';",
+        "var SPREADSHEET_ID = ''; // Kosongkan jika Apps Script dibuka dari Google Sheets",
         "var SHEET_PRODUK = 'Produk';",
         "var SHEET_PENGATURAN = 'Pengaturan';",
         "var SHEET_LOG = 'Log_Pengiriman';",
@@ -1085,18 +1061,326 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         "var AUTH_PASSWORD = '313131';",
         '',
         'function doGet(e) {',
-        "  if (e && e.parameter && e.parameter.action === 'getAppData') return jsonResponse_(getAppData());",
-        "  return HtmlService.createHtmlOutputFromFile('Index').setTitle('Order Email Sender').setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);",
+        "  if (e && e.parameter && e.parameter.action === 'getAppData') {",
+        '    return jsonResponse_(getAppData());',
+        '  }',
+        '  try {',
+        "    return HtmlService.createHtmlOutputFromFile('Index')",
+        "      .setTitle('Order Email Sender - Google Sheets')",
+        '      .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)',
+        "      .addMetaTag('viewport', 'width=device-width, initial-scale=1');",
+        '  } catch (err) {',
+        "    return jsonResponse_({ success: true, message: 'API Order Email Sender aktif.' });",
+        '  }',
         '}',
         '',
         'function doPost(e) {',
-        '  var req = JSON.parse((e && e.postData && e.postData.contents) || "{}");',
-        "  if (req.action === 'getAppData') return jsonResponse_(getAppData());",
-        "  if (req.action === 'verifyLogin') return jsonResponse_(verifyLogin(req.username, req.password));",
-        "  if (req.action === 'simpanUrlToko') return jsonResponse_(simpanUrlToko(req.urlToko));",
-        "  if (req.action === 'simpanPengaturan') return jsonResponse_(simpanPengaturan(req.payload || {}));",
-        "  if (req.action === 'kirimEmailOrder') return jsonResponse_(kirimEmailOrder(req.payload || {}));",
-        "  return jsonResponse_({ success: false, message: 'Aksi tidak dikenal' });",
+        '  try {',
+        "    var raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';",
+        '    var req = JSON.parse(raw);',
+        "    var action = req.action || '';",
+        '    var result;',
+        "    if (action === 'getAppData') result = getAppData();",
+        "    else if (action === 'verifyLogin') result = verifyLogin(req.username, req.password);",
+        "    else if (action === 'simpanUrlToko') result = simpanUrlToko(req.urlToko);",
+        "    else if (action === 'simpanPengaturan') result = simpanPengaturan(req.payload || {});",
+        "    else if (action === 'kirimEmailOrder') result = kirimEmailOrder(req.payload || {});",
+        "    else result = { success: false, message: 'Aksi tidak dikenal: ' + action };",
+        '    return jsonResponse_(result);',
+        '  } catch (err) {',
+        '    return jsonResponse_({ success: false, message: err.message });',
+        '  }',
+        '}',
+        '',
+        'function jsonResponse_(obj) {',
+        '  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);',
+        '}',
+        '',
+        'function getSpreadsheet_() {',
+        '  return SPREADSHEET_ID ? SpreadsheetApp.openById(SPREADSHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();',
+        '}',
+        '',
+        'function convertDriveImageUrl_(url) {',
+        "  var t = String(url || '').trim();",
+        '  var m = t.match(/\\/d\\/([a-zA-Z0-9_-]+)/) || t.match(/[?&]id=([a-zA-Z0-9_-]+)/);',
+        "  if (t.indexOf('drive.google.com') !== -1 && m && m[1]) return 'https://lh3.googleusercontent.com/d/' + m[1];",
+        '  return t;',
+        '}',
+        '',
+        'function setupDatabaseSheet() {',
+        '  var ss = getSpreadsheet_();',
+        '  if (!ss.getSheetByName(SHEET_PRODUK)) {',
+        '    var sProd = ss.insertSheet(SHEET_PRODUK);',
+        "    sProd.appendRow(['Judul', 'Gambar_URL', 'Link_Canva', 'Teks_Tombol', 'Subjek_Email', 'QR_URL']);",
+        '    sProd.appendRow([',
+        "      'Sports Birthday Invitation, Watercolor Boy Party Invite, Editable Digital Template',",
+        "      'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=600&q=80',",
+        "      'https://www.canva.com/',",
+        "      'Click Here to Edit Your Canva Template',",
+        "      'Your Etsy order is ready!',",
+        "      ''",
+        '    ]);',
+        '  }',
+        '  if (!ss.getSheetByName(SHEET_PENGATURAN)) {',
+        '    var sSet = ss.insertSheet(SHEET_PENGATURAN);',
+        "    sSet.appendRow(['Kunci', 'Nilai']);",
+        '    var defaults = [',
+        "      ['Header_Judul', 'Your Etsy order is ready.'],",
+        "      ['Nama_Toko', 'LICUART'],",
+        "      ['Header_Subjudul_1', 'Thank you for your purchase from {{NAMA_TOKO}}.'],",
+        "      ['Header_Subjudul_2', 'Your order information and editable templates are available below.'],",
+        "      ['Teks_Tombol_Default', 'Click Here to Edit Your Canva Template'],",
+        "      ['Subjek_Default', 'Your Etsy order is ready!'],",
+        "      ['Brand_Bio', '©2026 LICUART is the design studio behind 9,000+ timeless celebrations worldwide.'],",
+        "      ['Footer_Baris_1', 'Thank you for shopping with LICUART.'],",
+        "      ['Footer_Baris_2', 'If you have questions about your order, simply reply to this email.'],",
+        "      ['Warna_Background', '#EEFCF9'],",
+        "      ['Warna_Aksen_1', '#7D2AE8'],",
+        "      ['Warna_Aksen_2', '#00C4CC'],",
+        "      ['Template_Model', 'classic'],",
+        "      ['QR_Default_Link', ''],",
+        "      ['Web_App_URL', ''],",
+        "      ['Auth_Username', AUTH_USERNAME],",
+        "      ['Auth_Password', AUTH_PASSWORD]",
+        '    ];',
+        '    defaults.forEach(function (row) { sSet.appendRow(row); });',
+        '  }',
+        '  if (!ss.getSheetByName(SHEET_LOG)) {',
+        '    var sLog = ss.insertSheet(SHEET_LOG);',
+        "    sLog.appendRow(['Waktu', 'Email_Tujuan', 'Judul_Produk', 'Subjek', 'Status']);",
+        '  }',
+        '}',
+        '',
+        'function readSettings_(ss) {',
+        '  var sheet = ss.getSheetByName(SHEET_PENGATURAN);',
+        '  var cfg = {};',
+        '  if (!sheet) return cfg;',
+        '  var data = sheet.getDataRange().getValues();',
+        '  for (var i = 1; i < data.length; i++) {',
+        '    var k = String(data[i][0] || "").trim();',
+        '    if (k) cfg[k] = String(data[i][1] || "");',
+        '  }',
+        '  return cfg;',
+        '}',
+        '',
+        'function upsertSetting_(sheet, key, value) {',
+        '  var data = sheet.getDataRange().getValues();',
+        '  for (var i = 1; i < data.length; i++) {',
+        '    if (String(data[i][0] || "").trim() === key) {',
+        '      sheet.getRange(i + 1, 2).setValue(value);',
+        '      return;',
+        '    }',
+        '  }',
+        '  sheet.appendRow([key, value]);',
+        '}',
+        '',
+        'function verifyLogin(username, password) {',
+        '  setupDatabaseSheet();',
+        '  var cfg = readSettings_(getSpreadsheet_());',
+        '  var validUser = cfg.Auth_Username || AUTH_USERNAME;',
+        '  var validPass = cfg.Auth_Password || AUTH_PASSWORD;',
+        '  if (String(username).trim() === validUser && String(password).trim() === validPass) {',
+        '    return { success: true };',
+        '  }',
+        "  return { success: false, message: 'Username atau password salah.' };",
+        '}',
+        '',
+        'function getAppData() {',
+        '  try {',
+        '    setupDatabaseSheet();',
+        '    var ss = getSpreadsheet_();',
+        '    var settings = readSettings_(ss);',
+        '    delete settings.Auth_Password;',
+        '    var sheet = ss.getSheetByName(SHEET_PRODUK);',
+        '    var values = sheet.getDataRange().getValues();',
+        '    var products = [];',
+        '    for (var i = 1; i < values.length; i++) {',
+        '      var judul = String(values[i][0] || "").trim();',
+        '      if (!judul) continue;',
+        '      products.push({',
+        '        rowIndex: i + 1,',
+        '        judul: judul,',
+        '        gambarUrl: convertDriveImageUrl_(String(values[i][1] || "").trim()),',
+        '        linkCanva: String(values[i][2] || "").trim(),',
+        '        teksTombol: String(values[i][3] || "").trim() || settings.Teks_Tombol_Default,',
+        '        subjekEmail: String(values[i][4] || "").trim() || settings.Subjek_Default,',
+        '        qrUrl: String(values[i][5] || "").trim()',
+        '      });',
+        '    }',
+        '    return {',
+        '      success: true,',
+        '      products: products,',
+        '      settings: settings,',
+        '      remainingQuota: MailApp.getRemainingDailyQuota()',
+        '    };',
+        '  } catch (err) {',
+        '    return { success: false, message: err.message };',
+        '  }',
+        '}',
+        '',
+        'function simpanUrlToko(urlToko) {',
+        '  setupDatabaseSheet();',
+        '  var sheet = getSpreadsheet_().getSheetByName(SHEET_PENGATURAN);',
+        "  upsertSetting_(sheet, 'QR_Default_Link', String(urlToko || '').trim());",
+        "  return { success: true, urlToko: String(urlToko || '').trim(), message: 'URL Toko berhasil disimpan.' };",
+        '}',
+        '',
+        'function simpanPengaturan(payload) {',
+        '  try {',
+        '    setupDatabaseSheet();',
+        '    var ss = getSpreadsheet_();',
+        '    var sheet = ss.getSheetByName(SHEET_PENGATURAN);',
+        "    var keys = ['Template_Model', 'Warna_Background', 'Warna_Aksen_1', 'Warna_Aksen_2', 'Auth_Username', 'QR_Default_Link', 'Web_App_URL'];",
+        '    keys.forEach(function (k) {',
+        '      if (typeof payload[k] === "string") upsertSetting_(sheet, k, payload[k].trim());',
+        '    });',
+        '    if (payload.Auth_Password && String(payload.Auth_Password).trim() !== "") {',
+        "      upsertSetting_(sheet, 'Auth_Password', String(payload.Auth_Password).trim());",
+        '    }',
+        '    var updated = readSettings_(ss);',
+        '    delete updated.Auth_Password;',
+        "    return { success: true, settings: updated, message: 'Pengaturan berhasil disimpan ke Google Sheets.' };",
+        '  } catch (err) {',
+        '    return { success: false, message: err.message };',
+        '  }',
+        '}',
+        '',
+        'function kirimEmailOrder(data) {',
+        '  try {',
+        '    setupDatabaseSheet();',
+        '    var ss = getSpreadsheet_();',
+        '    var cfg = readSettings_(ss);',
+        '    var to = String(data.to || "").trim();',
+        '    var p = data.product || {};',
+        '    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(to)) throw new Error("Alamat email pelanggan tidak valid.");',
+        '    if (!p.judul) throw new Error("Produk belum dipilih.");',
+        '    if (typeof data.storeUrl === "string" && data.storeUrl.trim() !== "") cfg.QR_Default_Link = data.storeUrl.trim();',
+        '    if (data.templateModel) cfg.Template_Model = String(data.templateModel).trim();',
+        '    if (data.warnaBackground) cfg.Warna_Background = sanitizeHexColor_(data.warnaBackground, cfg.Warna_Background);',
+        '    if (data.warnaAksen1) cfg.Warna_Aksen_1 = sanitizeHexColor_(data.warnaAksen1, cfg.Warna_Aksen_1);',
+        '    if (data.warnaAksen2) cfg.Warna_Aksen_2 = sanitizeHexColor_(data.warnaAksen2, cfg.Warna_Aksen_2);',
+        '    var subject = String(data.subject || p.subjekEmail || cfg.Subjek_Default || "Your Etsy order is ready!").trim();',
+        '    var htmlBody = buildOrderEmailHtml_(p, cfg);',
+        '    var plainBody = (cfg.Header_Judul || "Your Etsy order is ready.") + "\\n\\nProduct: " + (p.judul || "") + "\\nTemplate Link: " + (p.linkCanva || "");',
+        '    MailApp.sendEmail({ to: to, subject: subject, htmlBody: htmlBody, body: plainBody });',
+        '    ss.getSheetByName(SHEET_LOG).appendRow([new Date(), to, p.judul || "", subject, "TERKIRIM"]);',
+        '    return { success: true, message: "Email berhasil dikirim ke " + to, remainingQuota: MailApp.getRemainingDailyQuota() };',
+        '  } catch (err) {',
+        '    return { success: false, message: err.message };',
+        '  }',
+        '}',
+        '',
+        'function sanitizeHexColor_(c, fb) {',
+        '  var t = String(c || "").trim();',
+        '  return /^#[0-9A-Fa-f]{6}$/.test(t) ? t : (fb || "#EEFCF9");',
+        '}',
+        '',
+        'function sanitizeUrl_(u) {',
+        '  var t = String(u || "").trim();',
+        '  if (!t) return "";',
+        '  return /^https?:\\/\\//i.test(t) ? t : "https://" + t;',
+        '}',
+        '',
+        'function escapeHtml_(s) {',
+        '  return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/\'/g,"&#39;");',
+        '}',
+        '',
+        'function buildOrderEmailHtml_(product, cfg) {',
+        '  var model = cfg.Template_Model || "classic";',
+        '  var bgColor = sanitizeHexColor_(cfg.Warna_Background, "#EEFCF9");',
+        '  var accent1 = sanitizeHexColor_(cfg.Warna_Aksen_1, "#7D2AE8");',
+        '  var accent2 = sanitizeHexColor_(cfg.Warna_Aksen_2, "#00C4CC");',
+        '  var gradientCss = "linear-gradient(90deg, " + accent1 + " 0%, " + accent2 + " 100%)";',
+        '  var namaTokoRaw = cfg.Nama_Toko || "LICUART";',
+        '  var namaToko = escapeHtml_(namaTokoRaw);',
+        '  var headerJudul = escapeHtml_(cfg.Header_Judul || "Your Etsy order is ready.");',
+        '  var sub1Raw = String(cfg.Header_Subjudul_1 || "Thank you for your purchase from {{NAMA_TOKO}}.").replace(/\\{\\{NAMA_TOKO\\}\\}/g, namaTokoRaw);',
+        '  var sub1Html = escapeHtml_(sub1Raw).replace(namaToko, "<strong style=\\"color:#111827;\\">" + namaToko + "</strong>");',
+        '  var sub2 = escapeHtml_(cfg.Header_Subjudul_2 || "Your order information and editable templates are available below.");',
+        '  var judulProduk = escapeHtml_(product.judul || "");',
+        '  var gambarUrl = escapeHtml_(convertDriveImageUrl_(product.gambarUrl || "https://placehold.co/320x320/f1f5f9/94a3b8?text=Product"));',
+        '  var linkCanva = escapeHtml_(sanitizeUrl_(product.linkCanva) || "#");',
+        '  var teksTombol = escapeHtml_(product.teksTombol || cfg.Teks_Tombol_Default || "Click Here to Edit Your Canva Template");',
+        '  var qrTarget = sanitizeUrl_(cfg.QR_Default_Link) || sanitizeUrl_(product.qrUrl) || sanitizeUrl_(product.linkCanva) || "https://www.etsy.com/";',
+        '  var qrImgUrl = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=4&data=" + encodeURIComponent(qrTarget);',
+        '  var brandBioHtml = escapeHtml_(cfg.Brand_Bio || "").replace(new RegExp("(©\\\\d{4}\\\\s+" + namaToko.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&") + ")", "i"), "<strong style=\\"color:#111827;\\">$1</strong>");',
+        '  var footer1 = escapeHtml_(cfg.Footer_Baris_1 || ("Thank you for shopping with " + namaTokoRaw + "."));',
+        '  var footer2 = escapeHtml_(cfg.Footer_Baris_2 || "If you have questions about your order, simply reply to this email.");',
+        '  var ctaButtonHtml = "<a href=\\"" + linkCanva + "\\" target=\\"_blank\\" style=\\"display:inline-block;padding:15px 30px;border-radius:10px;background-color:" + accent1 + ";background-image:" + gradientCss + ";color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;letter-spacing:0.2px;\\">" + teksTombol + "</a>";',
+        '  var bodyContent = "";',
+        '  if (model === "centered") {',
+        '    bodyContent = "<tr><td align=\\"center\\" style=\\"padding:10px 0 24px 0;\\">" +',
+        '      "<table role=\\"presentation\\" width=\\"100%\\" cellpadding=\\"0\\" cellspacing=\\"0\\" border=\\"0\\" style=\\"background-color:#ffffff;border-radius:18px;overflow:hidden;\\">" +',
+        '        "<tr><td style=\\"height:6px;background-color:" + accent1 + ";background-image:" + gradientCss + ";font-size:0;line-height:0;\\">&nbsp;</td></tr>" +',
+        '        "<tr><td align=\\"center\\" style=\\"padding:32px 28px 20px 28px;text-align:center;\\">" +',
+        '          "<div style=\\"font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:" + accent1 + ";margin-bottom:8px;\\">" + namaToko + "</div>" +',
+        '          "<h1 style=\\"margin:0 0 10px 0;font-size:26px;line-height:1.25;font-weight:700;color:#111827;\\">" + headerJudul + "</h1>" +',
+        '          "<p style=\\"margin:0;font-size:13.5px;line-height:1.6;color:#4b5563;\\">" + sub1Html + "<br />" + sub2 + "</p>" +',
+        '        "</td></tr>" +',
+        '        "<tr><td align=\\"center\\" style=\\"padding:8px 28px 18px 28px;\\"><img src=\\"" + gambarUrl + "\\" alt=\\"Product\\" width=\\"230\\" class=\\"mobile-center-img\\" style=\\"display:block;margin:0 auto;width:230px;max-width:100%;height:auto;border-radius:14px;\\" /></td></tr>" +',
+        '        "<tr><td align=\\"center\\" style=\\"padding:0 32px 22px 32px;text-align:center;\\"><div style=\\"font-size:17px;line-height:1.5;font-weight:600;color:#111827;\\">" + judulProduk + "</div></td></tr>" +',
+        '        "<tr><td align=\\"center\\" style=\\"padding:0 28px 28px 28px;\\">" + ctaButtonHtml + "</td></tr>" +',
+        '        "<tr><td style=\\"padding:0 28px;\\"><div style=\\"border-top:1px solid #e5e7eb;font-size:0;line-height:0;\\">&nbsp;</div></td></tr>" +',
+        '        "<tr><td align=\\"center\\" style=\\"padding:24px 32px 30px 32px;text-align:center;\\">" +',
+        '          "<img src=\\"" + qrImgUrl + "\\" alt=\\"QR Code\\" width=\\"120\\" height=\\"120\\" class=\\"mobile-center-img\\" style=\\"display:block;margin:0 auto 14px auto;width:120px;height:120px;border-radius:10px;\\" />" +',
+        '          "<p style=\\"margin:0;font-size:12.5px;line-height:1.65;font-style:italic;color:#4b5563;\\">" + brandBioHtml + "</p>" +',
+        '        "</td></tr>" +',
+        '      "</table></td></tr>";',
+        '  } else if (model === "banner") {',
+        '    bodyContent = "<tr><td align=\\"center\\" style=\\"padding:10px 0 24px 0;\\">" +',
+        '      "<table role=\\"presentation\\" width=\\"100%\\" cellpadding=\\"0\\" cellspacing=\\"0\\" border=\\"0\\" style=\\"background-color:#ffffff;border-radius:18px;overflow:hidden;\\">" +',
+        '        "<tr><td align=\\"center\\" style=\\"padding:30px 28px;background-color:" + accent1 + ";background-image:" + gradientCss + ";text-align:center;color:#ffffff;\\">" +',
+        '          "<h1 style=\\"margin:0 0 8px 0;font-size:25px;line-height:1.25;font-weight:700;color:#ffffff;\\">" + headerJudul + "</h1>" +',
+        '          "<p style=\\"margin:0;font-size:13.5px;line-height:1.6;color:#ffffff;\\">" + escapeHtml_(sub1Raw) + "<br />" + sub2 + "</p>" +',
+        '        "</td></tr>" +',
+        '        "<tr><td style=\\"padding:28px 28px 20px 28px;\\"><table role=\\"presentation\\" width=\\"100%\\" cellpadding=\\"0\\" cellspacing=\\"0\\" border=\\"0\\"><tr>" +',
+        '          "<td valign=\\"middle\\" class=\\"stack-col mobile-center-text\\" style=\\"padding:0 18px 0 0;text-align:left;\\"><div style=\\"font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:" + accent1 + ";margin-bottom:8px;\\">Digital Download</div><div style=\\"font-size:17px;line-height:1.5;font-weight:600;color:#111827;\\">" + judulProduk + "</div></td>" +',
+        '          "<td width=\\"170\\" valign=\\"top\\" class=\\"stack-col mobile-center-col\\" style=\\"padding:0;\\"><img src=\\"" + gambarUrl + "\\" alt=\\"Product\\" width=\\"170\\" class=\\"mobile-center-img\\" style=\\"display:block;width:170px;max-width:100%;height:auto;border-radius:12px;\\" /></td>" +',
+        '        "</tr></table></td></tr>" +',
+        '        "<tr><td align=\\"center\\" style=\\"padding:6px 28px 26px 28px;\\">" + ctaButtonHtml + "</td></tr>" +',
+        '        "<tr><td style=\\"padding:0 24px 24px 24px;\\"><table role=\\"presentation\\" width=\\"100%\\" cellpadding=\\"0\\" cellspacing=\\"0\\" border=\\"0\\" style=\\"background-color:#f8fafc;border-radius:12px;border:1px solid #e2e8f0;\\"><tr>" +',
+        '          "<td width=\\"124\\" valign=\\"middle\\" class=\\"stack-col mobile-center-col\\" style=\\"padding:16px;\\"><img src=\\"" + qrImgUrl + "\\" alt=\\"QR Code\\" width=\\"104\\" height=\\"104\\" class=\\"mobile-center-img\\" style=\\"display:block;width:104px;height:104px;border-radius:8px;background:#ffffff;padding:4px;\\" /></td>" +',
+        '          "<td valign=\\"middle\\" class=\\"stack-col mobile-center-text\\" style=\\"padding:16px 16px 16px 4px;font-size:12.5px;line-height:1.6;font-style:italic;color:#475569;\\">" + brandBioHtml + "</td>" +',
+        '        "</tr></table></td></tr>" +',
+        '      "</table></td></tr>";',
+        '  } else if (model === "modern") {',
+        '    bodyContent = "<tr><td style=\\"padding:8px 4px 18px 4px;\\">" +',
+        '      "<span style=\\"display:inline-block;padding:5px 12px;border-radius:999px;background-color:" + accent1 + ";color:#ffffff;font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:10px;\\">" + namaToko + "</span>" +',
+        '      "<h1 style=\\"margin:0 0 8px 0;font-size:26px;line-height:1.25;font-weight:700;color:#111827;\\">" + headerJudul + "</h1>" +',
+        '      "<p style=\\"margin:0;font-size:13.5px;line-height:1.6;color:#374151;\\">" + sub1Html + " " + sub2 + "</p></td></tr>" +',
+        '      "<tr><td style=\\"padding-bottom:16px;\\"><table role=\\"presentation\\" width=\\"100%\\" cellpadding=\\"0\\" cellspacing=\\"0\\" border=\\"0\\" style=\\"background-color:#ffffff;border-radius:16px;\\"><tr><td style=\\"padding:24px;\\"><table role=\\"presentation\\" width=\\"100%\\" cellpadding=\\"0\\" cellspacing=\\"0\\" border=\\"0\\"><tr>" +',
+        '        "<td width=\\"165\\" valign=\\"top\\" class=\\"stack-col mobile-center-col\\" style=\\"padding:0 18px 0 0;\\"><img src=\\"" + gambarUrl + "\\" alt=\\"Product\\" width=\\"165\\" class=\\"mobile-center-img\\" style=\\"display:block;width:165px;max-width:100%;height:auto;border-radius:12px;\\" /></td>" +',
+        '        "<td valign=\\"middle\\" class=\\"stack-col mobile-center-text\\" style=\\"padding:0;\\"><div style=\\"font-size:16.5px;line-height:1.45;font-weight:600;color:#111827;margin-bottom:16px;\\">" + judulProduk + "</div>" + ctaButtonHtml + "</td>" +',
+        '      "</tr></table></td></tr></table></td></tr>" +',
+        '      "<tr><td style=\\"padding-bottom:20px;\\"><table role=\\"presentation\\" width=\\"100%\\" cellpadding=\\"0\\" cellspacing=\\"0\\" border=\\"0\\" style=\\"background-color:#ffffff;border-radius:16px;\\"><tr>" +',
+        '        "<td width=\\"136\\" valign=\\"middle\\" class=\\"stack-col mobile-center-col\\" style=\\"padding:20px;\\"><img src=\\"" + qrImgUrl + "\\" alt=\\"QR Code\\" width=\\"110\\" height=\\"110\\" class=\\"mobile-center-img\\" style=\\"display:block;width:110px;height:110px;border-radius:8px;\\" /></td>" +',
+        '        "<td valign=\\"middle\\" class=\\"stack-col mobile-center-text\\" style=\\"padding:20px 20px 20px 0;font-size:12.5px;line-height:1.65;font-style:italic;color:#374151;\\">" + brandBioHtml + "</td>" +',
+        '      "</tr></table></td></tr>";',
+        '  } else {',
+        '    bodyContent = "<tr><td align=\\"center\\" style=\\"padding:10px 12px 24px 12px;text-align:center;\\">" +',
+        '      "<h1 style=\\"margin:0 0 12px 0;font-size:28px;line-height:1.25;font-weight:700;color:#111827;\\">" + headerJudul + "</h1>" +',
+        '      "<p style=\\"margin:0;font-size:14px;line-height:1.6;color:#374151;\\">" + sub1Html + "<br />" + sub2 + "</p></td></tr>" +',
+        '      "<tr><td style=\\"padding-bottom:24px;\\"><table role=\\"presentation\\" width=\\"100%\\" cellpadding=\\"0\\" cellspacing=\\"0\\" border=\\"0\\" style=\\"background-color:#ffffff;border-radius:16px;\\">" +',
+        '        "<tr><td style=\\"padding:28px 28px 22px 28px;\\"><table role=\\"presentation\\" width=\\"100%\\" cellpadding=\\"0\\" cellspacing=\\"0\\" border=\\"0\\"><tr>" +',
+        '          "<td width=\\"185\\" valign=\\"top\\" class=\\"stack-col mobile-center-col\\" style=\\"padding:0 22px 0 0;\\"><img src=\\"" + gambarUrl + "\\" alt=\\"Product\\" width=\\"185\\" class=\\"mobile-center-img\\" style=\\"display:block;width:185px;max-width:100%;height:auto;border-radius:12px;\\" /></td>" +',
+        '          "<td valign=\\"top\\" class=\\"stack-col mobile-center-text\\" style=\\"padding:4px 0 0 0;font-size:18px;line-height:1.45;font-weight:500;color:#111827;\\">" + judulProduk + "</td>" +',
+        '        "</tr></table></td></tr>" +',
+        '        "<tr><td style=\\"padding:0 28px;\\"><div style=\\"border-top:1px solid #e5e7eb;font-size:0;line-height:0;\\">&nbsp;</div></td></tr>" +',
+        '        "<tr><td align=\\"center\\" style=\\"padding:24px 28px;\\">" + ctaButtonHtml + "</td></tr>" +',
+        '        "<tr><td style=\\"padding:0 28px;\\"><div style=\\"border-top:1px solid #e5e7eb;font-size:0;line-height:0;\\">&nbsp;</div></td></tr>" +',
+        '        "<tr><td style=\\"padding:24px 28px 28px 28px;\\"><table role=\\"presentation\\" width=\\"100%\\" cellpadding=\\"0\\" cellspacing=\\"0\\" border=\\"0\\"><tr>" +',
+        '          "<td width=\\"140\\" valign=\\"middle\\" class=\\"stack-col mobile-center-col\\" style=\\"padding:0 20px 0 0;\\"><img src=\\"" + qrImgUrl + "\\" alt=\\"QR Code\\" width=\\"128\\" height=\\"128\\" class=\\"mobile-center-img\\" style=\\"display:block;width:128px;height:128px;\\" /></td>" +',
+        '          "<td valign=\\"middle\\" class=\\"stack-col mobile-center-text\\" style=\\"padding:0;font-size:13px;line-height:1.65;font-style:italic;color:#374151;\\">" + brandBioHtml + "</td>" +',
+        '        "</tr></table></td></tr>" +',
+        '      "</table></td></tr>";',
+        '  }',
+        '  return "<!DOCTYPE html><html lang=\\"en\\"><head><meta charset=\\"UTF-8\\" /><meta name=\\"viewport\\" content=\\"width=device-width, initial-scale=1.0\\" />" +',
+        '    "<style>body{margin:0;padding:0;background-color:" + bgColor + ";font-family:Arial,Helvetica,sans-serif;}@media only screen and (max-width:520px){.stack-col{display:block !important;width:100% !important;padding-left:0 !important;padding-right:0 !important;}.mobile-center-col{text-align:center !important;padding-bottom:16px !important;}.mobile-center-img{margin-left:auto !important;margin-right:auto !important;}.mobile-center-text{text-align:center !important;}}</style>" +',
+        '    "</head><body style=\\"margin:0;padding:0;background-color:" + bgColor + ";\\">" +',
+        '    "<table role=\\"presentation\\" width=\\"100%\\" cellpadding=\\"0\\" cellspacing=\\"0\\" border=\\"0\\" style=\\"background-color:" + bgColor + ";\\"><tr><td align=\\"center\\" style=\\"padding:28px 16px 36px 16px;\\">" +',
+        '    "<table role=\\"presentation\\" width=\\"100%\\" cellpadding=\\"0\\" cellspacing=\\"0\\" border=\\"0\\" style=\\"max-width:580px;margin:0 auto;\\">" + bodyContent +',
+        '    "<tr><td align=\\"center\\" style=\\"padding:8px 16px 0 16px;text-align:center;font-size:12px;line-height:1.6;color:#6b7280;\\">" + footer1 + "<br />" + footer2 + "</td></tr>" +',
+        '    "</table></td></tr></table></body></html>";',
         '}'
       ].join('\n');
 
@@ -1194,7 +1478,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         settingAuthPass.value = '';
         settingStoreUrl.value = settings.QR_Default_Link || '';
         settingWebAppUrl.value = settings.Web_App_URL || '';
-        settingSenderEmail.value = settings.Sender_Email || '';
         appsScriptCodeBox.value = APPS_SCRIPT_TEMPLATE;
         settingsModal.classList.remove('hidden');
       }
@@ -1208,10 +1491,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (typeof payload.Web_App_URL === 'string') {
           settings.Web_App_URL = payload.Web_App_URL;
           try { localStorage.setItem('order_sender_webapp_url', payload.Web_App_URL); } catch (e) {}
-        }
-        if (typeof payload.Sender_Email === 'string') {
-          settings.Sender_Email = payload.Sender_Email;
-          try { localStorage.setItem('order_sender_email', payload.Sender_Email); } catch (e) {}
         }
         if (fromModal) {
           btnSaveSettings.disabled = true;
@@ -1262,12 +1541,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             if (payload.Auth_Username) settings.Auth_Username = payload.Auth_Username;
             if (typeof payload.QR_Default_Link === 'string') settings.QR_Default_Link = payload.QR_Default_Link;
             if (typeof payload.Web_App_URL === 'string') settings.Web_App_URL = payload.Web_App_URL;
-            if (typeof payload.Sender_Email === 'string') settings.Sender_Email = payload.Sender_Email;
             try {
               localStorage.setItem('order_sender_settings', JSON.stringify(settings));
               if (typeof payload.QR_Default_Link === 'string') localStorage.setItem('order_sender_store_url', payload.QR_Default_Link);
               if (typeof payload.Web_App_URL === 'string') localStorage.setItem('order_sender_webapp_url', payload.Web_App_URL);
-              if (typeof payload.Sender_Email === 'string') localStorage.setItem('order_sender_email', payload.Sender_Email);
               if (payload.Auth_Password) localStorage.setItem('order_sender_demo_pass', payload.Auth_Password);
             } catch (e) {}
             renderStoreUrlUI(false);
@@ -1331,215 +1608,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           ? '<img src="' + escapeHtml(p.gambarUrl) + '" alt="Product" width="175" style="display:block;width:175px;max-width:100%;height:auto;border-radius:12px;" />'
           : '<div style="width:175px;height:175px;border-radius:12px;background:' + gradientCss + ';display:flex;align-items:center;justify-content:center;color:#ffffff;font-weight:700;font-size:14px;text-align:center;padding:12px;box-sizing:border-box;">' + namaToko + '<br/>Digital Template</div>';
 
-        const qrTarget = (activeCfg.QR_Default_Link || '').trim() || (p.qrUrl || '').trim() || (p.linkCanva || '').trim() || 'https://www.etsy.com/';
-        function buildQrSvg(seedText) {
-          var str = unescape(encodeURIComponent(seedText || 'https://www.etsy.com/'));
-          var bytes = [];
-          for (var i = 0; i < str.length; i++) bytes.push(str.charCodeAt(i) & 255);
-          var VERSIONS = [
-            null,
-            { size: 21, totalData: 19, ecPerBlock: 7, blocks: 1, align: [] },
-            { size: 25, totalData: 34, ecPerBlock: 10, blocks: 1, align: [6, 18] },
-            { size: 29, totalData: 55, ecPerBlock: 15, blocks: 1, align: [6, 22] },
-            { size: 33, totalData: 80, ecPerBlock: 20, blocks: 1, align: [6, 26] },
-            { size: 37, totalData: 108, ecPerBlock: 26, blocks: 1, align: [6, 30] },
-            { size: 41, totalData: 136, ecPerBlock: 18, blocks: 2, align: [6, 34] }
-          ];
-          var ver = 1;
-          while (ver < 6 && bytes.length + 2 > VERSIONS[ver].totalData) ver++;
-          if (bytes.length + 2 > VERSIONS[ver].totalData) bytes = bytes.slice(0, VERSIONS[ver].totalData - 2);
-          var cfgQr = VERSIONS[ver];
-          var size = cfgQr.size;
-
-          var bits = [];
-          function pushBits(val, len) {
-            for (var b = len - 1; b >= 0; b--) bits.push((val >>> b) & 1);
-          }
-          pushBits(4, 4);
-          pushBits(bytes.length, 8);
-          for (var i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
-          var maxBits = cfgQr.totalData * 8;
-          pushBits(0, Math.min(4, maxBits - bits.length));
-          while (bits.length % 8 !== 0) bits.push(0);
-          var padBytes = [0xec, 0x11], pi = 0;
-          while (bits.length < maxBits) { pushBits(padBytes[pi % 2], 8); pi++; }
-          var dataCw = [];
-          for (var i = 0; i < bits.length; i += 8) {
-            var cw = 0;
-            for (var b = 0; b < 8; b++) cw = (cw << 1) | bits[i + b];
-            dataCw.push(cw);
-          }
-
-          var EXP = new Array(512), LOG = new Array(256), gx = 1;
-          for (var i = 0; i < 255; i++) {
-            EXP[i] = gx; EXP[i + 255] = gx; LOG[gx] = i;
-            gx = (gx << 1) ^ (gx & 128 ? 0x11d : 0);
-          }
-          function gfMul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
-          function rsEncode(data, ecLen) {
-            var gen = [1];
-            for (var i = 0; i < ecLen; i++) {
-              var next = new Array(gen.length + 1).fill(0);
-              for (var j = 0; j < gen.length; j++) {
-                next[j] ^= gen[j];
-                next[j + 1] ^= gfMul(gen[j], EXP[i]);
-              }
-              gen = next;
-            }
-            var res = data.concat(new Array(ecLen).fill(0));
-            for (var i = 0; i < data.length; i++) {
-              var coef = res[i];
-              if (coef !== 0) {
-                for (var j = 0; j < gen.length; j++) res[i + j] ^= gfMul(gen[j], coef);
-              }
-            }
-            return res.slice(data.length);
-          }
-
-          var blkSize = Math.floor(cfgQr.totalData / cfgQr.blocks);
-          var dataBlocks = [], ecBlocks = [];
-          for (var b = 0; b < cfgQr.blocks; b++) {
-            var db = dataCw.slice(b * blkSize, (b + 1) * blkSize);
-            dataBlocks.push(db);
-            ecBlocks.push(rsEncode(db, cfgQr.ecPerBlock));
-          }
-          var allCw = [];
-          for (var i = 0; i < blkSize; i++) for (var b = 0; b < cfgQr.blocks; b++) allCw.push(dataBlocks[b][i]);
-          for (var i = 0; i < cfgQr.ecPerBlock; i++) for (var b = 0; b < cfgQr.blocks; b++) allCw.push(ecBlocks[b][i]);
-          var allBits = [];
-          for (var i = 0; i < allCw.length; i++) for (var b = 7; b >= 0; b--) allBits.push((allCw[i] >>> b) & 1);
-
-          var grid = [], isFunc = [];
-          for (var r = 0; r < size; r++) {
-            grid.push(new Array(size).fill(0));
-            isFunc.push(new Array(size).fill(false));
-          }
-          function setFunc(r, c, val) {
-            if (r >= 0 && r < size && c >= 0 && c < size) { grid[r][c] = val ? 1 : 0; isFunc[r][c] = true; }
-          }
-          function drawFinder(tr, tc) {
-            for (var dr = -1; dr <= 7; dr++) for (var dc = -1; dc <= 7; dc++) {
-              var r = tr + dr, c = tc + dc;
-              if (r < 0 || r >= size || c < 0 || c >= size) continue;
-              var in7 = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
-              var dark = in7 && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
-              setFunc(r, c, dark);
-            }
-          }
-          drawFinder(0, 0);
-          drawFinder(0, size - 7);
-          drawFinder(size - 7, 0);
-          for (var i = 8; i < size - 8; i++) {
-            setFunc(6, i, i % 2 === 0);
-            setFunc(i, 6, i % 2 === 0);
-          }
-          setFunc(size - 8, 8, true);
-          for (var ai = 0; ai < cfgQr.align.length; ai++) {
-            for (var aj = 0; aj < cfgQr.align.length; aj++) {
-              var ar = cfgQr.align[ai], ac = cfgQr.align[aj];
-              if ((ar < 9 && ac < 9) || (ar < 9 && ac > size - 10) || (ar > size - 10 && ac < 9)) continue;
-              for (var dr = -2; dr <= 2; dr++) for (var dc = -2; dc <= 2; dc++) {
-                setFunc(ar + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
-              }
-            }
-          }
-          for (var i = 0; i < 9; i++) {
-            if (i !== 6) { setFunc(8, i, false); setFunc(i, 8, false); }
-          }
-          for (var i = 0; i < 8; i++) setFunc(8, size - 1 - i, false);
-          for (var i = 0; i < 7; i++) setFunc(size - 1 - i, 8, false);
-
-          var bitIdx = 0, up = true;
-          for (var right = size - 1; right >= 1; right -= 2) {
-            if (right === 6) right = 5;
-            for (var vert = 0; vert < size; vert++) {
-              var r = up ? size - 1 - vert : vert;
-              for (var dx = 0; dx < 2; dx++) {
-                var c = right - dx;
-                if (!isFunc[r][c]) {
-                  grid[r][c] = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
-                }
-              }
-            }
-            up = !up;
-          }
-
-          function maskFn(m, r, c) {
-            switch (m) {
-              case 0: return (r + c) % 2 === 0;
-              case 1: return r % 2 === 0;
-              case 2: return c % 3 === 0;
-              case 3: return (r + c) % 3 === 0;
-              case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
-              case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
-              case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
-              default: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
-            }
-          }
-          function getFormatBits(mask) {
-            var data = (1 << 3) | mask;
-            var rem = data;
-            for (var i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
-            return ((data << 10) | rem) ^ 0x5412;
-          }
-          function applyMaskAndFormat(m) {
-            var g = grid.map(function (row, r) {
-              return row.map(function (val, c) {
-                return isFunc[r][c] ? val : (maskFn(m, r, c) ? val ^ 1 : val);
-              });
-            });
-            var fmt = getFormatBits(m);
-            for (var i = 0; i < 6; i++) g[8][i] = (fmt >>> (14 - i)) & 1;
-            g[8][7] = (fmt >>> 8) & 1;
-            g[8][8] = (fmt >>> 7) & 1;
-            g[7][8] = (fmt >>> 6) & 1;
-            for (var i = 9; i < 15; i++) g[14 - i][8] = (fmt >>> (14 - i)) & 1;
-            for (var i = 0; i < 8; i++) g[8][size - 1 - i] = (fmt >>> i) & 1;
-            for (var i = 0; i < 7; i++) g[size - 1 - i][8] = (fmt >>> (14 - i)) & 1;
-            return g;
-          }
-          function penalty(g) {
-            var p = 0;
-            for (var r = 0; r < size; r++) {
-              var run = 1;
-              for (var c = 1; c < size; c++) {
-                if (g[r][c] === g[r][c - 1]) { run++; if (run === 5) p += 3; else if (run > 5) p++; }
-                else run = 1;
-              }
-            }
-            for (var c = 0; c < size; c++) {
-              var run = 1;
-              for (var r = 1; r < size; r++) {
-                if (g[r][c] === g[r - 1][c]) { run++; if (run === 5) p += 3; else if (run > 5) p++; }
-                else run = 1;
-              }
-            }
-            for (var r = 0; r < size - 1; r++) for (var c = 0; c < size - 1; c++) {
-              var s = g[r][c] + g[r][c + 1] + g[r + 1][c] + g[r + 1][c + 1];
-              if (s === 0 || s === 4) p += 3;
-            }
-            return p;
-          }
-          var bestGrid = null, bestPen = 1e9;
-          for (var m = 0; m < 8; m++) {
-            var cand = applyMaskAndFormat(m);
-            var pen = penalty(cand);
-            if (pen < bestPen) { bestPen = pen; bestGrid = cand; }
-          }
-          var d = '';
-          for (var r = 0; r < size; r++) {
-            for (var c = 0; c < size; c++) {
-              if (bestGrid[r][c]) d += 'M' + c + ',' + r + 'h1v1h-1z';
-            }
-          }
-          var vb = '-2 -2 ' + (size + 4) + ' ' + (size + 4);
-          return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" width="104" height="104" shape-rendering="crispEdges" style="display:block;width:104px;height:104px;background:#ffffff;"><rect x="-2" y="-2" width="' + (size + 4) + '" height="' + (size + 4) + '" fill="#ffffff" /><path d="' + d + '" fill="#111827" /></svg>';
-        }
         const qrBoxHtml =
-          '<div style="display:inline-block;padding:10px;border-radius:12px;background:#ffffff;border:1px solid #e2e8f0;box-shadow:0 2px 8px rgba(15,23,42,0.06);text-align:center;">' +
-            buildQrSvg(qrTarget) +
-            '<div style="margin-top:6px;font-size:10px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#475569;">Scan Store QR</div>' +
-          '</div>';
+          '<div style="width:116px;height:116px;border-radius:10px;border:2px dashed #cbd5e1;background:#f8fafc;display:flex;align-items:center;justify-content:center;color:#475569;font-size:11px;font-weight:700;text-align:center;padding:8px;box-sizing:border-box;">STORE QR<br/>CODE</div>';
 
         let bodyContent = '';
         if (model === 'centered') {
@@ -1668,7 +1738,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function updatePreview() {
-        previewFrom.textContent = (settings.Sender_Email || '').trim() || 'Default Akun Google';
         previewTo.textContent = customerEmail.value.trim() || 'pelanggan@gmail.com';
         previewSubject.textContent =
           emailSubject.value.trim() ||
@@ -1836,8 +1905,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               if (localStoreUrl !== null) settings.QR_Default_Link = localStoreUrl;
               const localWebAppUrl = localStorage.getItem('order_sender_webapp_url');
               if (localWebAppUrl !== null) settings.Web_App_URL = localWebAppUrl;
-              const localSenderEmail = localStorage.getItem('order_sender_email');
-              if (localSenderEmail !== null) settings.Sender_Email = localSenderEmail;
             } catch (e) {}
             products = [
               {
@@ -2086,8 +2153,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           Warna_Aksen_2: c2Val,
           Auth_Username: settingAuthUser.value.trim() || settings.Auth_Username || 'cumicunmi',
           QR_Default_Link: storeUrlVal,
-          Web_App_URL: webAppUrlVal,
-          Sender_Email: settingSenderEmail.value.trim()
+          Web_App_URL: webAppUrlVal
         };
         const newPass = settingAuthPass.value.trim();
         if (newPass) payload.Auth_Password = newPass;
@@ -2109,31 +2175,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           saveWebAppUrlText.textContent = 'Tersimpan!';
           setTimeout(function () { saveWebAppUrlText.textContent = 'Simpan'; }, 2000);
           if (val) loadSheetData();
-        }, 200);
-      });
-
-      btnSaveSenderEmail.addEventListener('click', function () {
-        const val = settingSenderEmail.value.trim();
-        if (val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
-          showNotification('error', 'Email Pengirim Tidak Valid', 'Masukkan format alamat email yang benar (contoh: toko@domainanda.com).');
-          settingSenderEmail.focus();
-          return;
-        }
-        settings.Sender_Email = val;
-        try {
-          localStorage.setItem('order_sender_email', val);
-          localStorage.setItem('order_sender_settings', JSON.stringify(settings));
-        } catch (err) {}
-        updatePreview();
-        btnSaveSenderEmail.disabled = true;
-        saveSenderEmailText.textContent = 'Menyimpan...';
-        if (isGasNative() || getSavedWebAppUrl()) {
-          persistSettingsPayload({ Sender_Email: val }, false);
-        }
-        setTimeout(function () {
-          btnSaveSenderEmail.disabled = false;
-          saveSenderEmailText.textContent = 'Tersimpan!';
-          setTimeout(function () { saveSenderEmailText.textContent = 'Simpan'; }, 2000);
         }, 200);
       });
 
@@ -2164,7 +2205,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
         const payload = {
           to: email,
-          senderEmail: (settings.Sender_Email || '').trim(),
           subject: emailSubject.value.trim() || selectedProduct.subjekEmail,
           storeUrl: settings.QR_Default_Link || '',
           templateModel: settings.Template_Model || 'classic',
@@ -2204,8 +2244,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       try {
         const savedUrlInit = localStorage.getItem('order_sender_webapp_url');
         if (savedUrlInit) settings.Web_App_URL = savedUrlInit;
-        const savedSenderInit = localStorage.getItem('order_sender_email');
-        if (savedSenderInit) settings.Sender_Email = savedSenderInit;
       } catch (e) {}
 
       // Show main app immediately in preview/demo mode; require login in GAS native mode
