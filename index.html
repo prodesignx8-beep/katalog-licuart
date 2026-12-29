@@ -597,6 +597,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Info Header Email Simulasi -->
         <div class="px-5 py-3 border-b border-light-outline-variant/40 font-body text-body-sm space-y-1">
           <div class="flex items-center gap-2">
+            <span class="text-light-on-surface-variant font-medium w-14 shrink-0">Dari:</span>
+            <span id="previewFrom" class="text-light-on-surface font-medium truncate">Default Akun Google</span>
+          </div>
+          <div class="flex items-center gap-2">
             <span class="text-light-on-surface-variant font-medium w-14 shrink-0">Kepada:</span>
             <span id="previewTo" class="text-light-on-surface font-medium truncate">pelanggan@gmail.com</span>
           </div>
@@ -826,12 +830,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </div>
 
-        <!-- 6. KODE GOOGLE APPS SCRIPT SIAP SALIN -->
+        <!-- 6. INPUT EMAIL PENGIRIM -->
+        <div class="pt-4 border-t border-light-outline-variant/50">
+          <label for="settingSenderEmail" class="block font-label text-label-sm text-light-on-surface uppercase tracking-wider mb-1">
+            6. Email Pengirim (Terdaftar)
+          </label>
+          <p class="font-body text-body-sm text-light-on-surface-variant mb-2">
+            Masukkan dan simpan alamat email yang didaftarkan sebagai pengirim (alias Gmail / Reply-To).
+          </p>
+          <div class="flex items-center gap-2">
+            <input type="email" id="settingSenderEmail" placeholder="contoh: toko@domainanda.com" class="ui-input flex-1 min-w-0 px-3 py-2 font-mono text-mono-sm text-light-on-surface rounded-DEFAULT focus:outline-none focus:ring-2 focus:ring-light-primary/30">
+            <button type="button" id="btnSaveSenderEmail" class="ui-btn-primary px-3.5 py-2 font-label text-label-sm rounded-DEFAULT inline-flex items-center gap-1.5 shrink-0 disabled:opacity-50">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+              <span id="saveSenderEmailText">Simpan</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 7. KODE GOOGLE APPS SCRIPT SIAP SALIN -->
         <div class="pt-4 border-t border-light-outline-variant/50">
           <div class="flex items-center justify-between gap-2 mb-2">
             <div>
               <label for="appsScriptCodeBox" class="block font-label text-label-sm text-light-on-surface uppercase tracking-wider">
-                6. Kode Apps Script (Code.gs) Siap Salin
+                7. Kode Apps Script (Code.gs) Siap Salin
               </label>
               <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5">
                 Tempel ke Google Sheets → Ekstensi → Apps Script (file <code class="font-mono text-light-on-surface">Code.gs</code>).
@@ -959,6 +980,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         Template_Model: 'classic',
         QR_Default_Link: '',
         Web_App_URL: '',
+        Sender_Email: '',
         Auth_Username: 'cumicunmi'
       };
       let selectedProduct = null;
@@ -1018,6 +1040,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const btnPreviewMobile = document.getElementById('btnPreviewMobile');
       const previewFrameWrapper = document.getElementById('previewFrameWrapper');
       const previewFrame = document.getElementById('previewFrame');
+      const previewFrom = document.getElementById('previewFrom');
       const previewTo = document.getElementById('previewTo');
       const previewSubject = document.getElementById('previewSubject');
 
@@ -1041,6 +1064,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const settingWebAppUrl = document.getElementById('settingWebAppUrl');
       const btnSaveWebAppUrl = document.getElementById('btnSaveWebAppUrl');
       const saveWebAppUrlText = document.getElementById('saveWebAppUrlText');
+      const settingSenderEmail = document.getElementById('settingSenderEmail');
+      const btnSaveSenderEmail = document.getElementById('btnSaveSenderEmail');
+      const saveSenderEmailText = document.getElementById('saveSenderEmailText');
       const appsScriptCodeBox = document.getElementById('appsScriptCodeBox');
       const btnCopyAppsScript = document.getElementById('btnCopyAppsScript');
       const copyAppsScriptText = document.getElementById('copyAppsScriptText');
@@ -1168,6 +1194,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         settingAuthPass.value = '';
         settingStoreUrl.value = settings.QR_Default_Link || '';
         settingWebAppUrl.value = settings.Web_App_URL || '';
+        settingSenderEmail.value = settings.Sender_Email || '';
         appsScriptCodeBox.value = APPS_SCRIPT_TEMPLATE;
         settingsModal.classList.remove('hidden');
       }
@@ -1181,6 +1208,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (typeof payload.Web_App_URL === 'string') {
           settings.Web_App_URL = payload.Web_App_URL;
           try { localStorage.setItem('order_sender_webapp_url', payload.Web_App_URL); } catch (e) {}
+        }
+        if (typeof payload.Sender_Email === 'string') {
+          settings.Sender_Email = payload.Sender_Email;
+          try { localStorage.setItem('order_sender_email', payload.Sender_Email); } catch (e) {}
         }
         if (fromModal) {
           btnSaveSettings.disabled = true;
@@ -1231,10 +1262,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             if (payload.Auth_Username) settings.Auth_Username = payload.Auth_Username;
             if (typeof payload.QR_Default_Link === 'string') settings.QR_Default_Link = payload.QR_Default_Link;
             if (typeof payload.Web_App_URL === 'string') settings.Web_App_URL = payload.Web_App_URL;
+            if (typeof payload.Sender_Email === 'string') settings.Sender_Email = payload.Sender_Email;
             try {
               localStorage.setItem('order_sender_settings', JSON.stringify(settings));
               if (typeof payload.QR_Default_Link === 'string') localStorage.setItem('order_sender_store_url', payload.QR_Default_Link);
               if (typeof payload.Web_App_URL === 'string') localStorage.setItem('order_sender_webapp_url', payload.Web_App_URL);
+              if (typeof payload.Sender_Email === 'string') localStorage.setItem('order_sender_email', payload.Sender_Email);
               if (payload.Auth_Password) localStorage.setItem('order_sender_demo_pass', payload.Auth_Password);
             } catch (e) {}
             renderStoreUrlUI(false);
@@ -1635,6 +1668,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function updatePreview() {
+        previewFrom.textContent = (settings.Sender_Email || '').trim() || 'Default Akun Google';
         previewTo.textContent = customerEmail.value.trim() || 'pelanggan@gmail.com';
         previewSubject.textContent =
           emailSubject.value.trim() ||
@@ -1802,6 +1836,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               if (localStoreUrl !== null) settings.QR_Default_Link = localStoreUrl;
               const localWebAppUrl = localStorage.getItem('order_sender_webapp_url');
               if (localWebAppUrl !== null) settings.Web_App_URL = localWebAppUrl;
+              const localSenderEmail = localStorage.getItem('order_sender_email');
+              if (localSenderEmail !== null) settings.Sender_Email = localSenderEmail;
             } catch (e) {}
             products = [
               {
@@ -2050,7 +2086,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           Warna_Aksen_2: c2Val,
           Auth_Username: settingAuthUser.value.trim() || settings.Auth_Username || 'cumicunmi',
           QR_Default_Link: storeUrlVal,
-          Web_App_URL: webAppUrlVal
+          Web_App_URL: webAppUrlVal,
+          Sender_Email: settingSenderEmail.value.trim()
         };
         const newPass = settingAuthPass.value.trim();
         if (newPass) payload.Auth_Password = newPass;
@@ -2072,6 +2109,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           saveWebAppUrlText.textContent = 'Tersimpan!';
           setTimeout(function () { saveWebAppUrlText.textContent = 'Simpan'; }, 2000);
           if (val) loadSheetData();
+        }, 200);
+      });
+
+      btnSaveSenderEmail.addEventListener('click', function () {
+        const val = settingSenderEmail.value.trim();
+        if (val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+          showNotification('error', 'Email Pengirim Tidak Valid', 'Masukkan format alamat email yang benar (contoh: toko@domainanda.com).');
+          settingSenderEmail.focus();
+          return;
+        }
+        settings.Sender_Email = val;
+        try {
+          localStorage.setItem('order_sender_email', val);
+          localStorage.setItem('order_sender_settings', JSON.stringify(settings));
+        } catch (err) {}
+        updatePreview();
+        btnSaveSenderEmail.disabled = true;
+        saveSenderEmailText.textContent = 'Menyimpan...';
+        if (isGasNative() || getSavedWebAppUrl()) {
+          persistSettingsPayload({ Sender_Email: val }, false);
+        }
+        setTimeout(function () {
+          btnSaveSenderEmail.disabled = false;
+          saveSenderEmailText.textContent = 'Tersimpan!';
+          setTimeout(function () { saveSenderEmailText.textContent = 'Simpan'; }, 2000);
         }, 200);
       });
 
@@ -2102,6 +2164,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
         const payload = {
           to: email,
+          senderEmail: (settings.Sender_Email || '').trim(),
           subject: emailSubject.value.trim() || selectedProduct.subjekEmail,
           storeUrl: settings.QR_Default_Link || '',
           templateModel: settings.Template_Model || 'classic',
@@ -2141,6 +2204,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       try {
         const savedUrlInit = localStorage.getItem('order_sender_webapp_url');
         if (savedUrlInit) settings.Web_App_URL = savedUrlInit;
+        const savedSenderInit = localStorage.getItem('order_sender_email');
+        if (savedSenderInit) settings.Sender_Email = savedSenderInit;
       } catch (e) {}
 
       // Show main app immediately in preview/demo mode; require login in GAS native mode
